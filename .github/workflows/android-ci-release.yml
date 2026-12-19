@@ -38,7 +38,8 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Install Android API 37.0
-        run: sdkmanager "platforms;android-37.0" "build-tools;37.0.0"
+        run: |
+          sdkmanager "platforms;android-37.0" "build-tools;37.0.0"
           SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
           ln -s "$SDK_ROOT/platforms/android-37.0" "$SDK_ROOT/platforms/android-37"
 
