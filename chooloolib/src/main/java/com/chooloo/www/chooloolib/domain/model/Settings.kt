@@ -9,4 +9,5 @@ data class Settings(
     val isGroupRecentsEnabled: Boolean = false,
     val isDialpadTonesEnabled: Boolean = true,
     val isDialpadVibrateEnabled: Boolean = true,
+    val isSwipeToAnswerEnabled: Boolean = false,
 )

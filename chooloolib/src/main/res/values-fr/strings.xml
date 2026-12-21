@@ -153,4 +153,9 @@
         <item quantity="many">%d appels manqués</item>
         <item quantity="other">%d appels manqués</item>
     </plurals>
+    <string name="pref_title_swipe_to_answer">Balayer pour répondre</string>
+    <string name="hint_swipe_up_to_answer">Balayer vers le haut pour répondre</string>
+    <string name="hint_swipe_down_to_decline">Balayer vers le bas pour refuser</string>
+    <string name="cd_answer_or_decline_call">Répondre ou refuser l’appel</string>
+    <string name="cd_decline_call">Refuser l’appel</string>
 </resources>

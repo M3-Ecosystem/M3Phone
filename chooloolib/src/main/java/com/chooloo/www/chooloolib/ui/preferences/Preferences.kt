@@ -12,6 +12,7 @@ import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.SwipeVertical
 import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -61,6 +62,12 @@ private enum class PreferenceItem(
         R.string.pref_title_dialpad_vibrate,
         isDialerOnly = true,
     ),
+    SWIPE_TO_ANSWER_ENABLED(
+        PreferenceSection.DIALER,
+        Icons.Rounded.SwipeVertical,
+        R.string.pref_title_swipe_to_answer,
+        isDialerOnly = true,
+    ),
     CLEAR_RECENTS(
         PreferenceSection.DIALER,
         Icons.Rounded.DeleteSweep,
@@ -87,12 +94,14 @@ fun Preferences(
     isGroupRecentsEnabled: Boolean,
     isDialpadTonesEnabled: Boolean,
     isDialpadVibrateEnabled: Boolean,
+    isSwipeToAnswerEnabled: Boolean,
     showDialerPreferences: Boolean,
     onDefaultPage: (Page) -> Unit,
     onThemeMode: (ThemeMode) -> Unit,
     onIsGroupRecentsEnabled: (Boolean) -> Unit,
     onIsDialpadTonesEnabled: (Boolean) -> Unit,
     onIsDialpadVibrateEnabled: (Boolean) -> Unit,
+    onIsSwipeToAnswerEnabled: (Boolean) -> Unit,
     onManageBlockedClick: () -> Unit,
     onClearRecentsClick: () -> Unit,
     onRateClick: () -> Unit,
@@ -153,6 +162,14 @@ fun Preferences(
                         title,
                         isDialpadVibrateEnabled,
                         onIsDialpadVibrateEnabled,
+                    )
+
+                PreferenceItem.SWIPE_TO_ANSWER_ENABLED ->
+                    SwitchPreferenceListItem(
+                        icon,
+                        title,
+                        isSwipeToAnswerEnabled,
+                        onIsSwipeToAnswerEnabled,
                     )
 
                 PreferenceItem.MANAGE_BLOCKED -> ActionPreferenceListItem(

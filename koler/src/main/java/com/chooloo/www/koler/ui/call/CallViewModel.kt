@@ -62,6 +62,7 @@ class CallViewModel @Inject constructor(
         val actions: List<CallAction> = emptyList(),
         val keypadValue: String = "",
         val sheet: Sheet? = null,
+        val isSwipeToAnswerEnabled: Boolean = false,
     )
 
     private data class LocalState(val keypadValue: String = "", val sheet: Sheet? = null)
@@ -98,8 +99,18 @@ class CallViewModel @Inject constructor(
         callRepository.audio,
         combine(callRepository.hasPendingOutgoing, callRepository.canAddCall, ::Pair),
         combine(caller, elapsedSeconds, ::Pair),
-        localState,
-    ) { calls, audio, (hasPendingOutgoing, canAddCall), (caller, elapsed), local ->
+        combine(
+            localState,
+            preferenceRepository.settings.map { it.isSwipeToAnswerEnabled },
+            ::Pair,
+        ),
+    ) {
+            calls,
+            audio,
+            (hasPendingOutgoing, canAddCall),
+            (caller, elapsed),
+            (local, isSwipeToAnswerEnabled),
+        ->
         val call = getPrimaryCall(calls)
         val state = getCallsState(calls, hasPendingOutgoing)
         UiState(
@@ -112,6 +123,7 @@ class CallViewModel @Inject constructor(
             actions = actions(state, call, audio, canAddCall),
             keypadValue = local.keypadValue,
             sheet = local.sheet,
+            isSwipeToAnswerEnabled = isSwipeToAnswerEnabled,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), UiState())
 

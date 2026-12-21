@@ -19,6 +19,7 @@ import androidx.compose.material.icons.rounded.PeopleAlt
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -39,6 +40,8 @@ fun CallContent(
     status: String?,
     callerPhotoUri: String?,
     callsState: CallsState,
+    callId: String?,
+    isSwipeToAnswerEnabled: Boolean,
     actions: List<CallAction>,
     onActionClick: (CallActionType) -> Unit,
     onAccept: () -> Unit,
@@ -51,7 +54,12 @@ fun CallContent(
             if (callsState.showsActions) {
                 CallActions(actions = actions, onActionClick = onActionClick)
             }
-            if (!callsState.isEnded) CallControls(callsState, onAccept, onHangup, onManage)
+            if (callsState == CallsState.INCOMING && isSwipeToAnswerEnabled) {
+                // A new caller starts with the handle back in the middle.
+                key(callId) { SwipeToAnswer(onAccept = onAccept, onDecline = onHangup) }
+            } else if (!callsState.isEnded) {
+                CallControls(callsState, onAccept, onHangup, onManage)
+            }
         }
 
         val height = maxHeight

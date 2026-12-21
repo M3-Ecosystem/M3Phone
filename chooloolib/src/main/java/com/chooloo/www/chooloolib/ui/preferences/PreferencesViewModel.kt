@@ -45,6 +45,10 @@ class PreferencesViewModel @Inject constructor(
         setIsDialpadVibrateEnabled(isEnabled)
     }
 
+    fun onIsSwipeToAnswerEnabled(isEnabled: Boolean) = update {
+        setIsSwipeToAnswerEnabled(isEnabled)
+    }
+
     fun onClearRecentsClick() {
         viewModelScope.launch {
             runCatching { recentRepository.deleteAllRecents() }

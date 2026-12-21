@@ -100,6 +100,8 @@ fun CallScreen(runUnlocked: (() -> Unit) -> Unit, callViewModel: CallViewModel =
         avatarName = caller?.name?.takeUnless { call?.isConference == true },
         callerPhotoUri = caller?.photoUri,
         callsState = uiState.callsState,
+        callId = call?.id,
+        isSwipeToAnswerEnabled = uiState.isSwipeToAnswerEnabled,
         actions = uiState.actions,
         onActionClick = { type ->
             if (type == CallActionType.ADD_CALL) {
