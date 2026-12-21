@@ -90,5 +90,16 @@
         </receiver>
 
         <receiver android:name=".receiver.MissedCallDismissReceiver" />
+
+        <receiver android:name=".receiver.CallReminderReceiver" />
+
+        <service
+            android:name=".service.ScreeningService"
+            android:exported="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
     </application>
 </manifest>

@@ -52,7 +52,7 @@ class CallViewModel @Inject constructor(
     private val getCallsState: GetCallsState,
     private val setSpeaker: SetSpeaker,
 ) : ViewModel() {
-    enum class Sheet { KEYPAD, ADD_CALL, MANAGE, AUDIO_ROUTE }
+    enum class Sheet { KEYPAD, ADD_CALL, MANAGE, AUDIO_ROUTE, QUICK_REPLY }
 
     data class UiState(
         val call: Call? = null,
@@ -229,6 +229,13 @@ class CallViewModel @Inject constructor(
     fun onSeparateCall(call: Call) = callRepository.separate(call.id)
 
     fun onShowKeypad() = showSheet(Sheet.KEYPAD)
+
+    fun onQuickReply() = showSheet(Sheet.QUICK_REPLY)
+
+    fun onQuickReplySelected(message: String) {
+        uiState.value.call?.id?.let { callRepository.declineWithMessage(it, message) }
+        onSheetDismiss()
+    }
 
     fun onSheetDismiss() = localState.update { it.copy(sheet = null) }
 

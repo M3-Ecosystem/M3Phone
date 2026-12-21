@@ -16,6 +16,8 @@ interface PreferenceRepository {
     suspend fun setIsDialpadTonesEnabled(isEnabled: Boolean)
     suspend fun setIsDialpadVibrateEnabled(isEnabled: Boolean)
     suspend fun setIsSwipeToAnswerEnabled(isEnabled: Boolean)
+    suspend fun setIsBlockHiddenEnabled(isEnabled: Boolean)
+    suspend fun setIsBlockUnknownEnabled(isEnabled: Boolean)
     suspend fun setIsNumberHidden(isHidden: Boolean)
     suspend fun setIsCallerPhotoFullScreen(isFullScreen: Boolean)
     suspend fun setIsContactFilterCustom(isCustom: Boolean)

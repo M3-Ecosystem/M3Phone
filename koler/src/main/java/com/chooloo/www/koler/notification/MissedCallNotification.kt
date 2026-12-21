@@ -14,6 +14,7 @@ import com.chooloo.www.chooloolib.domain.usecase.IdentifyCaller
 import com.chooloo.www.chooloolib.ui.common.forceLtr
 import com.chooloo.www.koler.AppConstants
 import com.chooloo.www.koler.R
+import com.chooloo.www.koler.receiver.CallReminderReceiver
 import com.chooloo.www.koler.receiver.MissedCallDismissReceiver
 import com.chooloo.www.koler.ui.main.MainActivity
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -33,6 +34,10 @@ class MissedCallNotification @Inject constructor(
     @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
 ) {
     private val mutex = Mutex()
+
+    companion object {
+        const val MISSED_CALL_ID = AppConstants.MISSED_CALL_NOTIFICATION_ID
+    }
 
     suspend fun update(count: Int, number: String?) = mutex.withLock {
         withContext(ioDispatcher) {
@@ -67,8 +72,14 @@ class MissedCallNotification @Inject constructor(
             .setContentIntent(openRecentsIntent())
             .setDeleteIntent(dismissIntent())
             .setAutoCancel(true)
-            .build()
-        notificationManager.notify(AppConstants.MISSED_CALL_NOTIFICATION_ID, notification)
+        if (count == 1 && !number.isNullOrBlank()) {
+            notification.addAction(
+                0,
+                context.getString(LibR.string.action_remind_in_one_hour),
+                CallReminderReceiver.scheduleIntent(context, number, text),
+            )
+        }
+        notificationManager.notify(AppConstants.MISSED_CALL_NOTIFICATION_ID, notification.build())
     }
 
     private suspend fun callerName(number: String?): String = number?.takeIf { it.isNotBlank() }

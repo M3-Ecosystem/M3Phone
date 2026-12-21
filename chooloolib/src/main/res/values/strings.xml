@@ -231,4 +231,16 @@
     <string name="action_save">Save</string>
     <string name="number_label">Label</string>
     <string name="error_number_label_change_failed">Couldn\'t change the label</string>
+    <string name="pref_title_block_hidden">Block hidden numbers</string>
+    <string name="pref_title_block_unknown">Block numbers not in contacts</string>
+    <string name="action_reply_by_message">Reply by SMS</string>
+    <string name="action_remind_in_one_hour">Remind me in 1 h</string>
+    <string name="call_reminder_channel_name">Call back reminders</string>
+    <string name="call_reminder_title">Call %1$s back</string>
+    <string-array name="quick_replies">
+        <item>I can\'t talk now, I\'ll call you back.</item>
+        <item>I\'m in a meeting.</item>
+        <item>I\'m driving, I\'ll call you later.</item>
+        <item>Can you send me a message?</item>
+    </string-array>
 </resources>

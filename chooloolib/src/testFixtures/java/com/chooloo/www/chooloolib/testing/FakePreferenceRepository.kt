@@ -38,6 +38,12 @@ class FakePreferenceRepository(initial: Settings = Settings()) : PreferenceRepos
     override suspend fun setIsSwipeToAnswerEnabled(isEnabled: Boolean) =
         state.update { it.copy(isSwipeToAnswerEnabled = isEnabled) }
 
+    override suspend fun setIsBlockHiddenEnabled(isEnabled: Boolean) =
+        state.update { it.copy(isBlockHiddenEnabled = isEnabled) }
+
+    override suspend fun setIsBlockUnknownEnabled(isEnabled: Boolean) =
+        state.update { it.copy(isBlockUnknownEnabled = isEnabled) }
+
     override suspend fun setIsNumberHidden(isHidden: Boolean) =
         state.update { it.copy(isNumberHidden = isHidden) }
 

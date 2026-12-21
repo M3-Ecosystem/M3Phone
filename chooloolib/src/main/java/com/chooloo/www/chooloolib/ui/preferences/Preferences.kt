@@ -15,9 +15,10 @@ import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.SortByAlpha
 import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.PersonOff
 import androidx.compose.material.icons.rounded.SwipeVertical
-import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -105,6 +106,18 @@ private enum class PreferenceItem(
         R.string.explain_clear_recents,
         isDialerOnly = true,
     ),
+    BLOCK_HIDDEN(
+        PreferenceSection.BLOCKING,
+        Icons.Rounded.VisibilityOff,
+        R.string.pref_title_block_hidden,
+        isDialerOnly = true,
+    ),
+    BLOCK_UNKNOWN(
+        PreferenceSection.BLOCKING,
+        Icons.Rounded.PersonOff,
+        R.string.pref_title_block_unknown,
+        isDialerOnly = true,
+    ),
     MANAGE_BLOCKED(
         PreferenceSection.BLOCKING,
         Icons.Rounded.Block,
@@ -128,6 +141,8 @@ fun Preferences(
     isDialpadTonesEnabled: Boolean,
     isDialpadVibrateEnabled: Boolean,
     isSwipeToAnswerEnabled: Boolean,
+    isBlockHiddenEnabled: Boolean,
+    isBlockUnknownEnabled: Boolean,
     isNumberHidden: Boolean,
     isCallerPhotoFullScreen: Boolean,
     showDialerPreferences: Boolean,
@@ -140,6 +155,8 @@ fun Preferences(
     onIsDialpadTonesEnabled: (Boolean) -> Unit,
     onIsDialpadVibrateEnabled: (Boolean) -> Unit,
     onIsSwipeToAnswerEnabled: (Boolean) -> Unit,
+    onIsBlockHiddenEnabled: (Boolean) -> Unit,
+    onIsBlockUnknownEnabled: (Boolean) -> Unit,
     onIsNumberHidden: (Boolean) -> Unit,
     onIsCallerPhotoFullScreen: (Boolean) -> Unit,
     onManageBlockedClick: () -> Unit,
@@ -247,6 +264,20 @@ fun Preferences(
                         isCallerPhotoFullScreen,
                         onIsCallerPhotoFullScreen,
                     )
+
+                PreferenceItem.BLOCK_HIDDEN -> SwitchPreferenceListItem(
+                    icon,
+                    title,
+                    isBlockHiddenEnabled,
+                    onIsBlockHiddenEnabled,
+                )
+
+                PreferenceItem.BLOCK_UNKNOWN -> SwitchPreferenceListItem(
+                    icon,
+                    title,
+                    isBlockUnknownEnabled,
+                    onIsBlockUnknownEnabled,
+                )
 
                 PreferenceItem.MANAGE_BLOCKED -> ActionPreferenceListItem(
                     icon,

@@ -17,6 +17,9 @@ class FakeCallRepository : CallRepository {
     val actions = mutableListOf<String>()
 
     override fun answer(callId: String) = record("answer $callId")
+    override fun declineWithMessage(callId: String, message: String) =
+        record("message $callId $message")
+
     override fun decline(callId: String) = record("decline $callId")
     override fun hold(callId: String) = record("hold $callId")
     override fun unhold(callId: String) = record("unhold $callId")

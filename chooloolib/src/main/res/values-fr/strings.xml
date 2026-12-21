@@ -153,4 +153,16 @@
         <item quantity="many">%d appels manqués</item>
         <item quantity="other">%d appels manqués</item>
     </plurals>
+    <string name="pref_title_block_hidden">Bloquer les numéros masqués</string>
+    <string name="pref_title_block_unknown">Bloquer les numéros hors contacts</string>
+    <string name="action_reply_by_message">Répondre par SMS</string>
+    <string name="action_remind_in_one_hour">Me le rappeler dans 1 h</string>
+    <string name="call_reminder_channel_name">Rappels d’appels</string>
+    <string name="call_reminder_title">Rappeler %1$s</string>
+    <string-array name="quick_replies">
+        <item>Je ne peux pas parler, je te rappelle.</item>
+        <item>Je suis en réunion.</item>
+        <item>Je suis au volant, je t’appelle après.</item>
+        <item>Tu peux m’envoyer un message ?</item>
+    </string-array>
 </resources>

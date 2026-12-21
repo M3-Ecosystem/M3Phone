@@ -36,6 +36,10 @@ class PreferenceRepositoryImpl @Inject constructor(private val dataStore: DataSt
                     preferences[DIALPAD_VIBRATE] ?: defaults.isDialpadVibrateEnabled,
                 isSwipeToAnswerEnabled =
                     preferences[SWIPE_TO_ANSWER] ?: defaults.isSwipeToAnswerEnabled,
+                isBlockHiddenEnabled =
+                    preferences[BLOCK_HIDDEN] ?: defaults.isBlockHiddenEnabled,
+                isBlockUnknownEnabled =
+                    preferences[BLOCK_UNKNOWN] ?: defaults.isBlockUnknownEnabled,
                 isNumberHidden = preferences[NUMBER_HIDDEN] ?: defaults.isNumberHidden,
                 isCallerPhotoFullScreen =
                     preferences[CALLER_PHOTO_FULL_SCREEN] ?: defaults.isCallerPhotoFullScreen,
@@ -65,6 +69,12 @@ class PreferenceRepositoryImpl @Inject constructor(private val dataStore: DataSt
     override suspend fun setIsSwipeToAnswerEnabled(isEnabled: Boolean) =
         set(SWIPE_TO_ANSWER, isEnabled)
 
+    override suspend fun setIsBlockHiddenEnabled(isEnabled: Boolean) =
+        set(BLOCK_HIDDEN, isEnabled)
+
+    override suspend fun setIsBlockUnknownEnabled(isEnabled: Boolean) =
+        set(BLOCK_UNKNOWN, isEnabled)
+
     override suspend fun setIsNumberHidden(isHidden: Boolean) = set(NUMBER_HIDDEN, isHidden)
 
     override suspend fun setIsCallerPhotoFullScreen(isFullScreen: Boolean) =
@@ -91,6 +101,8 @@ class PreferenceRepositoryImpl @Inject constructor(private val dataStore: DataSt
         val DIALPAD_TONES = booleanPreferencesKey("dialpad_tones")
         val DIALPAD_VIBRATE = booleanPreferencesKey("dialpad_vibrate")
         val SWIPE_TO_ANSWER = booleanPreferencesKey("swipe_to_answer")
+        val BLOCK_HIDDEN = booleanPreferencesKey("block_hidden")
+        val BLOCK_UNKNOWN = booleanPreferencesKey("block_unknown")
         val NUMBER_HIDDEN = booleanPreferencesKey("number_hidden")
         val CALLER_PHOTO_FULL_SCREEN = booleanPreferencesKey("caller_photo_full_screen")
         val CONTACT_FILTER_CUSTOM = booleanPreferencesKey("contact_filter_custom")

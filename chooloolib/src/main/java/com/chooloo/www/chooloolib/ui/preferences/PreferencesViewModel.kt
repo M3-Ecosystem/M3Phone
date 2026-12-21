@@ -65,6 +65,14 @@ class PreferencesViewModel @Inject constructor(
         setIsSwipeToAnswerEnabled(isEnabled)
     }
 
+    fun onIsBlockHiddenEnabled(isEnabled: Boolean) = update {
+        setIsBlockHiddenEnabled(isEnabled)
+    }
+
+    fun onIsBlockUnknownEnabled(isEnabled: Boolean) = update {
+        setIsBlockUnknownEnabled(isEnabled)
+    }
+
     fun onIsNumberHidden(isHidden: Boolean) = update { setIsNumberHidden(isHidden) }
 
     fun onIsCallerPhotoFullScreen(isFullScreen: Boolean) =

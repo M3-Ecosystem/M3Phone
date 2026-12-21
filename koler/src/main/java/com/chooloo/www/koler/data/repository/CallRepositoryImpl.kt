@@ -86,6 +86,10 @@ class CallRepositoryImpl @Inject constructor(
 
     override fun answer(callId: String) = withCall(callId) { answer(details.videoState) }
 
+    override fun declineWithMessage(callId: String, message: String) = withCall(callId) {
+        if (callMapper.telecomState(this) == TelecomCall.STATE_RINGING) reject(true, message)
+    }
+
     override fun decline(callId: String) = withCall(callId) {
         when {
             callMapper.telecomState(this) != TelecomCall.STATE_RINGING -> disconnect()

@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,6 +53,7 @@ fun CallContent(
     onDecline: () -> Unit,
     onHangup: () -> Unit,
     onManage: () -> Unit,
+    onQuickReply: (() -> Unit)?,
 ) {
     var isPhotoLoaded by remember(fullScreenPhotoUri) { mutableStateOf(false) }
 
@@ -80,6 +82,11 @@ fun CallContent(
             val buttons = @Composable {
                 if (callsState.hasActions) {
                     CallActions(actions = actions, onActionClick = onActionClick)
+                }
+                if (callsState == CallsState.INCOMING && onQuickReply != null) {
+                    TextButton(onClick = onQuickReply) {
+                        Text(stringResource(R.string.action_reply_by_message))
+                    }
                 }
                 if (!callsState.isEnded) {
                     CallControls(

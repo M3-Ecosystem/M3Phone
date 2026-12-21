@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -17,6 +18,7 @@ import com.chooloo.www.chooloolib.ui.components.list.ItemList
 import com.chooloo.www.chooloolib.ui.components.list.ListItem
 import com.chooloo.www.chooloolib.ui.components.list.RadioListItem
 import com.chooloo.www.koler.domain.enum.CallState
+import com.chooloo.www.koler.domain.enum.CallsState
 import com.chooloo.www.koler.ui.call.CallViewModel.Sheet
 import com.chooloo.www.koler.ui.common.CallLabels
 
@@ -102,7 +104,21 @@ fun CallScreen(
         )
     }
 
+    BottomSheet(
+        visible = uiState.sheet == Sheet.QUICK_REPLY && uiState.callsState == CallsState.INCOMING,
+        onDismiss = callViewModel::onSheetDismiss,
+    ) {
+        ItemList(
+            items = stringArrayResource(R.array.quick_replies).toList(),
+            key = { it },
+            item = { message ->
+                ListItem(title = message) { callViewModel.onQuickReplySelected(message) }
+            },
+        )
+    }
+
     CallContent(
+        onQuickReply = callViewModel::onQuickReply.takeUnless { call?.number.isNullOrBlank() },
         callerName = call?.let { CallLabels.title(it, context) }
             ?: stringResource(R.string.caller_unknown),
         number = call?.number
