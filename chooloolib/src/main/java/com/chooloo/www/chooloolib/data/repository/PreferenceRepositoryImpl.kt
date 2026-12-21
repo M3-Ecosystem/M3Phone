@@ -69,8 +69,7 @@ class PreferenceRepositoryImpl @Inject constructor(private val dataStore: DataSt
     override suspend fun setIsSwipeToAnswerEnabled(isEnabled: Boolean) =
         set(SWIPE_TO_ANSWER, isEnabled)
 
-    override suspend fun setIsBlockHiddenEnabled(isEnabled: Boolean) =
-        set(BLOCK_HIDDEN, isEnabled)
+    override suspend fun setIsBlockHiddenEnabled(isEnabled: Boolean) = set(BLOCK_HIDDEN, isEnabled)
 
     override suspend fun setIsBlockUnknownEnabled(isEnabled: Boolean) =
         set(BLOCK_UNKNOWN, isEnabled)
