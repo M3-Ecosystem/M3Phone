@@ -206,28 +206,28 @@ class CallNotification @Inject constructor(
         Intent(context, CallActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
-    
-        private fun createChannels() {
-            AppConstants.LEGACY_CALL_CHANNEL_IDS.forEach(notificationManager::deleteNotificationChannel)
-            notificationManager.createNotificationChannelsCompat(
-                listOf(
-                    channel(
-                        AppConstants.CHANNEL_ID_CALL_ONGOING,
-                        IMPORTANCE_DEFAULT,
-                        LibR.string.call_notification_channel_ongoing_name,
-                        LibR.string.call_notification_channel_ongoing_description,
-                    ).build(),
-                    // Telecom plays the ringtone because the manifest doesn't declare IN_CALL_SERVICE_RINGING.
-                    channel(
-                        AppConstants.CHANNEL_ID_CALL_INCOMING,
-                        IMPORTANCE_HIGH,
-                        LibR.string.call_notification_channel_incoming_name,
-                        LibR.string.call_notification_channel_incoming_description,
-                    )
-                        .setSound(null, null)
-                        .build(),
-                ),
-            )
+
+    private fun createChannels() {
+        AppConstants.LEGACY_CALL_CHANNEL_IDS.forEach(notificationManager::deleteNotificationChannel)
+        notificationManager.createNotificationChannelsCompat(
+            listOf(
+                channel(
+                    AppConstants.CHANNEL_ID_CALL_ONGOING,
+                    IMPORTANCE_DEFAULT,
+                    LibR.string.call_notification_channel_ongoing_name,
+                    LibR.string.call_notification_channel_ongoing_description,
+                ).build(),
+                // Telecom plays the ringtone because the manifest doesn't declare IN_CALL_SERVICE_RINGING.
+                channel(
+                    AppConstants.CHANNEL_ID_CALL_INCOMING,
+                    IMPORTANCE_HIGH,
+                    LibR.string.call_notification_channel_incoming_name,
+                    LibR.string.call_notification_channel_incoming_description,
+                )
+                    .setSound(null, null)
+                    .build(),
+            ),
+        )
     }
 
     private fun channel(id: String, importance: Int, nameRes: Int, descriptionRes: Int) =
