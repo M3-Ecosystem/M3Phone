@@ -199,13 +199,13 @@ class CallNotification @Inject constructor(
                 .putExtra(CallActionReceiver.EXTRA_CALL_ID, callId),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-    
-        private fun callScreenIntent() = PendingIntent.getActivity(
-            context,
-            0,
-            Intent(context, CallActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-        )
+
+    private fun callScreenIntent() = PendingIntent.getActivity(
+        context,
+        0,
+        Intent(context, CallActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
     
         private fun createChannels() {
             AppConstants.LEGACY_CALL_CHANNEL_IDS.forEach(notificationManager::deleteNotificationChannel)
