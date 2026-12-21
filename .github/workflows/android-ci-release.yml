@@ -43,19 +43,31 @@ jobs:
           SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
           ln -s "$SDK_ROOT/platforms/android-37.0" "$SDK_ROOT/platforms/android-37"
 
+      - name: Decode signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KEYSTORE_BASE64" || { echo "::error::KEYSTORE_BASE64 secret is missing"; exit 1; }
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+
       - name: Run unit tests and build APK
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/release.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -o pipefail
-          bash ./gradlew :koler:testDebugUnitTest :koler:assembleDebug --stacktrace 2>&1 | tee build.log || {
+          bash ./gradlew :koler:testDebugUnitTest :koler:assembleRelease --stacktrace 2>&1 | tee build.log || {
             grep -E "^e: |FAILED|^    [a-zA-Z.]+(Error|Exception)|What went wrong" -A2 build.log | head -40 | awk '{printf "%s%%0A", $0} END {print ""}' | sed 's/^/::error::/'
             exit 1
           }
 
-      - name: Upload debug APK
+      - name: Upload release APK
         uses: actions/upload-artifact@v4
         with:
-          name: M3Phone-debug-${{ github.sha }}
-          path: koler/build/outputs/apk/debug/*.apk
+          name: M3Phone-release-${{ github.sha }}
+          path: koler/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 14
 
@@ -70,7 +82,7 @@ jobs:
       - name: Download built APK
         uses: actions/download-artifact@v4
         with:
-          name: M3Phone-debug-${{ github.sha }}
+          name: M3Phone-release-${{ github.sha }}
           path: release-assets
 
       - name: Create GitHub Release with APK

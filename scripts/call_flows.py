@@ -13,12 +13,12 @@ from functools import partial
 from pathlib import Path
 from typing import NamedTuple
 
-PACKAGE = "com.chooloo.www.koler"
+PACKAGE = "com.m3ecosystem.m3phone"
 CALL_ACTIVITY = f"{PACKAGE}/.ui.call.CallActivity"
 TEST_SERVICE = f"{PACKAGE}/{PACKAGE}.testcall.TestConnectionService"
 TEST_ACCOUNT_ID = "koler_test"
 TEST_ACTION = f"{PACKAGE}.test"
-TEST_RECEIVER = f"{PACKAGE}/.testcall.TestCallReceiver"
+TEST_RECEIVER = f"{PACKAGE}/com.chooloo.www.koler.testcall.TestCallReceiver"
 CALL_NOTIFICATION_ID = 420
 CHANNEL_INCOMING = "call_incoming"
 CHANNEL_MISSED = "missed_calls"

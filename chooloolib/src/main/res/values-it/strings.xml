@@ -163,7 +163,7 @@
     <string name="contact_order_last_name">Cognome</string>
     <string name="error_contact_account_visibility_failed">Impossibile modificare i contatti visualizzati</string>
     <string name="error_delete_recents_failed">Impossibile eliminare dalla cronologia chiamate</string>
-    <string name="explain_hide_number">Koler antepone #31# ai numeri. Alcuni operatori lo ignorano</string>
+    <string name="explain_hide_number">M3Phone antepone #31# ai numeri. Alcuni operatori lo ignorano</string>
     <string name="pref_title_contact_filter">Contatti da mostrare</string>
     <string name="pref_title_contact_order">Ordina contatti per</string>
     <string name="pref_title_hide_number">Nascondi il mio numero</string>
