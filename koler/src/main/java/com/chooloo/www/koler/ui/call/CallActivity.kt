@@ -30,9 +30,7 @@ class CallActivity : BaseActivity() {
     }
 
     override fun onStop() {
-        if (getSystemService(PowerManager::class.java).isInteractive) {
-            callViewModel.onScreenHidden()
-        }
+        callViewModel.onScreenHidden(getSystemService(PowerManager::class.java).isInteractive)
         super.onStop()
     }
 

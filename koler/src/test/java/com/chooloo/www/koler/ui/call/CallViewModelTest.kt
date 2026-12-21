@@ -64,7 +64,7 @@ class CallViewModelTest {
     @Test
     fun `screen shown and hidden are reported to the repository`() {
         viewModel.onScreenShown()
-        viewModel.onScreenHidden()
+        viewModel.onScreenHidden(isScreenOn = true)
 
         assertEquals(listOf("screen shown true", "screen shown false"), callRepository.actions)
     }
