@@ -16,12 +16,11 @@ import com.chooloo.www.chooloolib.ui.components.list.ListItem
 import com.chooloo.www.chooloolib.ui.components.list.RadioListItem
 import com.chooloo.www.chooloolib.ui.dialpad.DialpadScreen
 import com.chooloo.www.koler.domain.enum.CallState
-import com.chooloo.www.koler.domain.enum.CallsState
 import com.chooloo.www.koler.ui.call.CallViewModel.Sheet
 import com.chooloo.www.koler.ui.common.CallLabels
 
 @Composable
-fun CallScreen(callViewModel: CallViewModel = hiltViewModel()) {
+fun CallScreen(runUnlocked: (() -> Unit) -> Unit, callViewModel: CallViewModel = hiltViewModel()) {
     val context = LocalContext.current
     val uiState by callViewModel.uiState.collectAsStateWithLifecycle()
     val call = uiState.call
@@ -102,7 +101,13 @@ fun CallScreen(callViewModel: CallViewModel = hiltViewModel()) {
         callerPhotoUri = caller?.photoUri,
         callsState = uiState.callsState,
         actions = uiState.actions,
-        onActionClick = callViewModel::onCallActionClick,
+        onActionClick = { type ->
+            if (type == CallActionType.ADD_CALL) {
+                runUnlocked { callViewModel.onCallActionClick(type) }
+            } else {
+                callViewModel.onCallActionClick(type)
+            }
+        },
         onAccept = callViewModel::onAccept,
         onHangup = callViewModel::onHangup,
         onManage = callViewModel::onManage,

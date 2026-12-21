@@ -7,6 +7,7 @@ import android.os.PowerManager
 import androidx.activity.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.chooloo.www.chooloolib.ui.common.BaseActivity
+import com.chooloo.www.koler.ui.call.CallViewModel.Sheet
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -20,7 +21,7 @@ class CallActivity : BaseActivity() {
         if (savedInstanceState == null) showKeypadIfRequested(intent)
         finishWhenCallsEnd()
         setChoolooContent {
-            CallScreen(callViewModel = callViewModel)
+            CallScreen(callViewModel = callViewModel, runUnlocked = ::runUnlocked)
         }
     }
 
@@ -30,7 +31,12 @@ class CallActivity : BaseActivity() {
     }
 
     override fun onStop() {
-        callViewModel.onScreenHidden(getSystemService(PowerManager::class.java).isInteractive)
+        val isScreenOn = getSystemService(PowerManager::class.java).isInteractive
+        // The dialer opened by "Add call" must not come back over the lock screen.
+        if (!isScreenOn && callViewModel.uiState.value.sheet == Sheet.ADD_CALL) {
+            callViewModel.onSheetDismiss()
+        }
+        callViewModel.onScreenHidden(isScreenOn)
         super.onStop()
     }
 
@@ -53,7 +59,17 @@ class CallActivity : BaseActivity() {
     private fun showWhenLocked() {
         setShowWhenLocked(true)
         setTurnScreenOn(true)
-        getSystemService(KeyguardManager::class.java).requestDismissKeyguard(this, null)
+    }
+
+    private fun runUnlocked(action: () -> Unit) {
+        val keyguard = getSystemService(KeyguardManager::class.java)
+        if (!keyguard.isKeyguardLocked) return action()
+        keyguard.requestDismissKeyguard(
+            this,
+            object : KeyguardManager.KeyguardDismissCallback() {
+                override fun onDismissSucceeded() = action()
+            },
+        )
     }
 
     private fun showKeypadIfRequested(intent: Intent) {
