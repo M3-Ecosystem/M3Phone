@@ -14,11 +14,12 @@ from pathlib import Path
 from typing import NamedTuple
 
 PACKAGE = "com.m3ecosystem.m3phone"
-CALL_ACTIVITY = f"{PACKAGE}/.ui.call.CallActivity"
-TEST_SERVICE = f"{PACKAGE}/{PACKAGE}.testcall.TestConnectionService"
+NAMESPACE = "com.chooloo.www.koler"
+CALL_ACTIVITY = f"{PACKAGE}/{NAMESPACE}.ui.call.CallActivity"
+TEST_SERVICE = f"{PACKAGE}/{NAMESPACE}.testcall.TestConnectionService"
 TEST_ACCOUNT_ID = "koler_test"
-TEST_ACTION = f"{PACKAGE}.test"
-TEST_RECEIVER = f"{PACKAGE}/com.chooloo.www.koler.testcall.TestCallReceiver"
+TEST_ACTION = f"{NAMESPACE}.test"
+TEST_RECEIVER = f"{PACKAGE}/{NAMESPACE}.testcall.TestCallReceiver"
 CALL_NOTIFICATION_ID = 420
 CHANNEL_INCOMING = "call_incoming"
 CHANNEL_MISSED = "missed_calls"
