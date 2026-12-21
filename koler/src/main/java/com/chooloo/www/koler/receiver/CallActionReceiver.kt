@@ -20,12 +20,18 @@ class CallActionReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         val primaryCallId = getPrimaryCall(callRepository.calls.value)?.id
+        // Decline targets the call the notification showed, even if another one took over.
+        val callId = intent.getStringExtra(EXTRA_CALL_ID) ?: primaryCallId
         when (intent.action) {
-            AppConstants.ACTION_DECLINE -> primaryCallId?.let(callRepository::decline)
+            AppConstants.ACTION_DECLINE -> callId?.let(callRepository::decline)
             AppConstants.ACTION_MUTE_ON -> callRepository.setMuted(true)
             AppConstants.ACTION_MUTE_OFF -> callRepository.setMuted(false)
             AppConstants.ACTION_SPEAKER_ON -> setSpeaker(true)
             AppConstants.ACTION_SPEAKER_OFF -> setSpeaker(false)
         }
+    }
+
+    companion object {
+        const val EXTRA_CALL_ID = "call_id"
     }
 }

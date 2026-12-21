@@ -102,13 +102,13 @@ class CallNotification @Inject constructor(
         val style = if (isIncoming) {
             NotificationCompat.CallStyle.forIncomingCall(
                 caller,
-                receiverIntent(AppConstants.ACTION_DECLINE),
+                receiverIntent(AppConstants.ACTION_DECLINE, call.id),
                 callScreenIntent(answer = true),
             )
         } else {
             NotificationCompat.CallStyle.forOngoingCall(
                 caller,
-                receiverIntent(AppConstants.ACTION_DECLINE),
+                receiverIntent(AppConstants.ACTION_DECLINE, call.id),
             )
         }
 
@@ -187,12 +187,15 @@ class CallNotification @Inject constructor(
             receiverIntent(receiverAction),
         )
 
-    private fun receiverIntent(receiverAction: String) = PendingIntent.getBroadcast(
-        context,
-        receiverAction.hashCode(),
-        Intent(context, CallActionReceiver::class.java).setAction(receiverAction),
-        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-    )
+    private fun receiverIntent(receiverAction: String, callId: String? = null) =
+        PendingIntent.getBroadcast(
+            context,
+            receiverAction.hashCode(),
+            Intent(context, CallActionReceiver::class.java)
+                .setAction(receiverAction)
+                .putExtra(CallActionReceiver.EXTRA_CALL_ID, callId),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
 
     private fun callScreenIntent(answer: Boolean = false) = PendingIntent.getActivity(
         context,

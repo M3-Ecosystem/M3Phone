@@ -16,7 +16,7 @@ import com.chooloo.www.chooloolib.ui.components.MessageToast
 import com.chooloo.www.chooloolib.ui.components.list.ItemList
 import com.chooloo.www.chooloolib.ui.components.list.ListItem
 import com.chooloo.www.chooloolib.ui.components.list.RadioListItem
-import com.chooloo.www.koler.domain.enum.CallsState
+import com.chooloo.www.koler.domain.enum.CallState
 import com.chooloo.www.koler.ui.call.CallViewModel.Sheet
 import com.chooloo.www.koler.ui.common.CallLabels
 
@@ -87,7 +87,7 @@ fun CallScreen(
     }
 
     BottomSheet(
-        visible = uiState.callsState == CallsState.WAITING_FOR_ACCOUNT,
+        visible = call?.state == CallState.SELECT_PHONE_ACCOUNT,
         onDismiss = callViewModel::onPhoneAccountDismiss,
     ) {
         ItemList(

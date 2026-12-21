@@ -87,7 +87,7 @@ class CallViewModelTest {
     @Test
     fun `screen shown and hidden are reported to the repository`() {
         viewModel.onScreenShown()
-        viewModel.onScreenHidden()
+        viewModel.onScreenHidden(isScreenOn = true)
 
         assertEquals(listOf("screen shown true", "screen shown false"), callRepository.actions)
     }
@@ -282,11 +282,11 @@ class CallViewModelTest {
 
     @Test
     fun `swipe to answer follows the setting`() = runSubscribed {
-        assertFalse(viewModel.uiState.value.isSwipeToAnswerEnabled)
-
-        preferenceRepository.setIsSwipeToAnswerEnabled(true)
-
         assertTrue(viewModel.uiState.value.isSwipeToAnswerEnabled)
+
+        preferenceRepository.setIsSwipeToAnswerEnabled(false)
+
+        assertFalse(viewModel.uiState.value.isSwipeToAnswerEnabled)
     }
 
     @Test

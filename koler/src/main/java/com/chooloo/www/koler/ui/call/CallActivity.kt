@@ -8,6 +8,7 @@ import android.util.Log
 import androidx.activity.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.chooloo.www.chooloolib.ui.common.BaseActivity
+import com.chooloo.www.koler.ui.call.CallViewModel.Sheet
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -31,9 +32,12 @@ class CallActivity : BaseActivity() {
     }
 
     override fun onStop() {
-        if (getSystemService(PowerManager::class.java).isInteractive) {
-            callViewModel.onScreenHidden()
+        val isScreenOn = getSystemService(PowerManager::class.java).isInteractive
+        // The dialer opened by "Add call" must not come back over the lock screen.
+        if (!isScreenOn && callViewModel.uiState.value.sheet == Sheet.ADD_CALL) {
+            callViewModel.onSheetDismiss()
         }
+        callViewModel.onScreenHidden(isScreenOn)
         super.onStop()
     }
 

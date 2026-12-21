@@ -178,7 +178,12 @@ class CallViewModel @Inject constructor(
 
     fun onScreenShown() = callRepository.setCallScreenShown(true)
 
-    fun onScreenHidden() = callRepository.setCallScreenShown(false)
+    fun onScreenHidden(isScreenOn: Boolean) {
+        // Turning the screen off silences a ringing call, so it must not be alerted again.
+        val isRingingSilenced =
+            !isScreenOn && callRepository.calls.value.any { it.state == CallState.INCOMING }
+        if (!isRingingSilenced) callRepository.setCallScreenShown(false)
+    }
 
     fun onAccept() {
         getPrimaryCall(callRepository.calls.value)?.id?.let(callRepository::answer)
