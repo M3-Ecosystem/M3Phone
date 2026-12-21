@@ -20,6 +20,8 @@ import com.chooloo.www.koler.domain.usecase.SetSpeaker
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -65,6 +67,7 @@ class CallViewModel @Inject constructor(
     private data class LocalState(val keypadValue: String = "", val sheet: Sheet? = null)
 
     private val localState = MutableStateFlow(LocalState())
+    private var dtmfJob: Job? = null
 
     private val primaryCall = callRepository.calls.map { getPrimaryCall(it) }
 
@@ -170,11 +173,25 @@ class CallViewModel @Inject constructor(
     fun onManage() = showSheet(Sheet.MANAGE)
 
     fun onKeypadKeyClick(key: Char) {
-        uiState.value.call?.id?.let { callRepository.playDtmf(it, key) }
+        uiState.value.call?.id?.let { sendDtmf(it, key) }
         localState.update { it.copy(keypadValue = it.keypadValue + key) }
         viewModelScope.launch {
             if (preferenceRepository.settings.first().isDialpadVibrateEnabled) {
                 audioRepository.vibrate()
+            }
+        }
+    }
+
+    private fun sendDtmf(callId: String, key: Char) {
+        val previous = dtmfJob
+        dtmfJob = viewModelScope.launch {
+            // Ends the previous tone before the next one starts.
+            previous?.cancelAndJoin()
+            callRepository.startDtmf(callId, key)
+            try {
+                delay(DTMF_TONE_MILLIS)
+            } finally {
+                callRepository.stopDtmf(callId)
             }
         }
     }
@@ -219,6 +236,10 @@ class CallViewModel @Inject constructor(
     }
 
     private fun showSheet(sheet: Sheet) = localState.update { it.copy(sheet = sheet) }
+
+    private companion object {
+        const val DTMF_TONE_MILLIS = 200L
+    }
 
     private fun actions(
         state: CallsState,

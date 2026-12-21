@@ -135,7 +135,11 @@ class CallViewModelTest {
         viewModel.onKeypadKeyClick('#')
 
         assertEquals("5#", viewModel.uiState.value.keypadValue)
-        assertEquals(listOf("dtmf c1 5", "dtmf c1 #"), callRepository.actions)
+        mainDispatcherRule.dispatcher.scheduler.advanceUntilIdle()
+        assertEquals(
+            listOf("dtmf c1 5", "dtmf stop c1", "dtmf c1 #", "dtmf stop c1"),
+            callRepository.actions,
+        )
     }
 
     @Test
