@@ -44,7 +44,12 @@ jobs:
           ln -s "$SDK_ROOT/platforms/android-37.0" "$SDK_ROOT/platforms/android-37"
 
       - name: Run unit tests and build APK
-        run: bash ./gradlew :koler:testDebugUnitTest :koler:assembleDebug --stacktrace
+        run: |
+          set -o pipefail
+          bash ./gradlew :koler:testDebugUnitTest :koler:assembleDebug --stacktrace 2>&1 | tee build.log || {
+            grep -E "^e: |FAILED|^    [a-zA-Z.]+(Error|Exception)|What went wrong" -A2 build.log | head -40 | awk '{printf "%s%%0A", $0} END {print ""}' | sed 's/^/::error::/'
+            exit 1
+          }
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
