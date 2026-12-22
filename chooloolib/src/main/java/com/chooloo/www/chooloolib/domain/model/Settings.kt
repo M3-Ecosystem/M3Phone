@@ -14,6 +14,8 @@ data class Settings(
     val isSwipeToAnswerEnabled: Boolean = true,
     val isBlockHiddenEnabled: Boolean = false,
     val isBlockUnknownEnabled: Boolean = false,
+    val isFlipToSilenceEnabled: Boolean = false,
+    val speedDial: Map<Char, String> = emptyMap(),
     val isNumberHidden: Boolean = false,
     val isCallerPhotoFullScreen: Boolean = false,
     val isContactFilterCustom: Boolean = false,

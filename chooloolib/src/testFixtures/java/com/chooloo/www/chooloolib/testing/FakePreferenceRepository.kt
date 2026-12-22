@@ -38,6 +38,14 @@ class FakePreferenceRepository(initial: Settings = Settings()) : PreferenceRepos
     override suspend fun setIsSwipeToAnswerEnabled(isEnabled: Boolean) =
         state.update { it.copy(isSwipeToAnswerEnabled = isEnabled) }
 
+    override suspend fun setIsFlipToSilenceEnabled(isEnabled: Boolean) =
+        state.update { it.copy(isFlipToSilenceEnabled = isEnabled) }
+
+    override suspend fun setSpeedDial(key: Char, number: String) =
+        state.update { it.copy(speedDial = it.speedDial + (key to number)) }
+
+    override suspend fun clearSpeedDial() = state.update { it.copy(speedDial = emptyMap()) }
+
     override suspend fun setIsBlockHiddenEnabled(isEnabled: Boolean) =
         state.update { it.copy(isBlockHiddenEnabled = isEnabled) }
 

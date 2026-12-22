@@ -47,6 +47,7 @@ class DialpadViewModel @Inject constructor(
         val input: DialpadInput = DialpadInput(),
         val isNumberHidden: Boolean = false,
         val message: UserMessage? = null,
+        val speedDialKey: Char? = null,
     ) {
         val isHiddenCallOffered: Boolean get() = !isNumberHidden && input.text.isNotEmpty()
     }
@@ -142,6 +143,24 @@ class DialpadViewModel @Inject constructor(
         when (key) {
             Layout.PLUS_KEY -> _uiState.update { it.copy(input = it.input.replaceSelection("+")) }
             Layout.VOICEMAIL_KEY -> launchCatching { telecomRepository.callVoicemail() }
+            in SPEED_DIAL_KEYS -> launchCatching { speedDial(key) }
+        }
+    }
+
+    /** A null [number] means the contact picker was closed without a choice. */
+    fun onSpeedDialPicked(number: String?) {
+        val key = _uiState.value.speedDialKey ?: return
+        _uiState.update { it.copy(speedDialKey = null) }
+        if (number.isNullOrBlank()) return
+        viewModelScope.launch { preferenceRepository.setSpeedDial(key, number) }
+    }
+
+    private suspend fun speedDial(key: Char) {
+        val number = preferenceRepository.settings.first().speedDial[key]
+        if (number == null) {
+            _uiState.update { it.copy(speedDialKey = key) }
+        } else {
+            callNumber(number)
         }
     }
 
@@ -180,6 +199,7 @@ class DialpadViewModel @Inject constructor(
 
     private companion object {
         const val TAG = "DialpadViewModel"
+        val SPEED_DIAL_KEYS = '2'..'9'
 
         val LETTER_KEYS = mapOf(
             '2' to "abc",

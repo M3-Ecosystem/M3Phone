@@ -14,7 +14,9 @@ import androidx.compose.material.icons.rounded.ManageAccounts
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PersonOff
+import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material.icons.rounded.SortByAlpha
+import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.SwipeVertical
 import androidx.compose.material.icons.rounded.Vibration
@@ -106,6 +108,18 @@ private enum class PreferenceItem(
         R.string.explain_clear_recents,
         isDialerOnly = true,
     ),
+    FLIP_TO_SILENCE(
+        PreferenceSection.DIALER,
+        Icons.Rounded.ScreenRotation,
+        R.string.pref_title_flip_to_silence,
+        isDialerOnly = true,
+    ),
+    CLEAR_SPEED_DIAL(
+        PreferenceSection.DIALER,
+        Icons.Rounded.Speed,
+        R.string.pref_title_clear_speed_dial,
+        isDialerOnly = true,
+    ),
     BLOCK_HIDDEN(
         PreferenceSection.BLOCKING,
         Icons.Rounded.VisibilityOff,
@@ -143,6 +157,7 @@ fun Preferences(
     isSwipeToAnswerEnabled: Boolean,
     isBlockHiddenEnabled: Boolean,
     isBlockUnknownEnabled: Boolean,
+    isFlipToSilenceEnabled: Boolean,
     isNumberHidden: Boolean,
     isCallerPhotoFullScreen: Boolean,
     showDialerPreferences: Boolean,
@@ -157,6 +172,8 @@ fun Preferences(
     onIsSwipeToAnswerEnabled: (Boolean) -> Unit,
     onIsBlockHiddenEnabled: (Boolean) -> Unit,
     onIsBlockUnknownEnabled: (Boolean) -> Unit,
+    onIsFlipToSilenceEnabled: (Boolean) -> Unit,
+    onClearSpeedDialClick: () -> Unit,
     onIsNumberHidden: (Boolean) -> Unit,
     onIsCallerPhotoFullScreen: (Boolean) -> Unit,
     onManageBlockedClick: () -> Unit,
@@ -277,6 +294,20 @@ fun Preferences(
                     title,
                     isBlockUnknownEnabled,
                     onIsBlockUnknownEnabled,
+                )
+
+                PreferenceItem.FLIP_TO_SILENCE -> SwitchPreferenceListItem(
+                    icon,
+                    title,
+                    isFlipToSilenceEnabled,
+                    onIsFlipToSilenceEnabled,
+                )
+
+                PreferenceItem.CLEAR_SPEED_DIAL -> ActionPreferenceListItem(
+                    icon,
+                    title,
+                    description,
+                    onClearSpeedDialClick,
                 )
 
                 PreferenceItem.MANAGE_BLOCKED -> ActionPreferenceListItem(

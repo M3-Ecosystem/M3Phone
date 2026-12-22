@@ -243,4 +243,7 @@
         <item>I\'m driving, I\'ll call you later.</item>
         <item>Can you send me a message?</item>
     </string-array>
+    <string name="pref_title_flip_to_silence">Flip to silence the ringer</string>
+    <string name="pref_title_clear_speed_dial">Clear speed dial</string>
+    <string name="action_note">Note</string>
 </resources>

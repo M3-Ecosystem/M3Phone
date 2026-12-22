@@ -65,6 +65,12 @@ class PreferencesViewModel @Inject constructor(
         setIsSwipeToAnswerEnabled(isEnabled)
     }
 
+    fun onIsFlipToSilenceEnabled(isEnabled: Boolean) = update {
+        setIsFlipToSilenceEnabled(isEnabled)
+    }
+
+    fun onClearSpeedDial() = update { clearSpeedDial() }
+
     fun onIsBlockHiddenEnabled(isEnabled: Boolean) = update {
         setIsBlockHiddenEnabled(isEnabled)
     }

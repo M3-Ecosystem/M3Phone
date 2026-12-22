@@ -5,16 +5,17 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.chooloo.www.chooloolib.domain.enum.ContactOrder
 import com.chooloo.www.chooloolib.domain.enum.Page
 import com.chooloo.www.chooloolib.domain.enum.ThemeMode
 import com.chooloo.www.chooloolib.domain.model.Settings
 import com.chooloo.www.chooloolib.domain.repository.PreferenceRepository
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+import javax.inject.Singleton
 
 @Singleton
 class PreferenceRepositoryImpl @Inject constructor(private val dataStore: DataStore<Preferences>) :
@@ -40,6 +41,10 @@ class PreferenceRepositoryImpl @Inject constructor(private val dataStore: DataSt
                     preferences[BLOCK_HIDDEN] ?: defaults.isBlockHiddenEnabled,
                 isBlockUnknownEnabled =
                     preferences[BLOCK_UNKNOWN] ?: defaults.isBlockUnknownEnabled,
+                isFlipToSilenceEnabled =
+                    preferences[FLIP_TO_SILENCE] ?: defaults.isFlipToSilenceEnabled,
+                speedDial = preferences[SPEED_DIAL].orEmpty()
+                    .associate { it.first() to it.drop(2) },
                 isNumberHidden = preferences[NUMBER_HIDDEN] ?: defaults.isNumberHidden,
                 isCallerPhotoFullScreen =
                     preferences[CALLER_PHOTO_FULL_SCREEN] ?: defaults.isCallerPhotoFullScreen,
@@ -68,6 +73,20 @@ class PreferenceRepositoryImpl @Inject constructor(private val dataStore: DataSt
 
     override suspend fun setIsSwipeToAnswerEnabled(isEnabled: Boolean) =
         set(SWIPE_TO_ANSWER, isEnabled)
+
+    override suspend fun setIsFlipToSilenceEnabled(isEnabled: Boolean) =
+        set(FLIP_TO_SILENCE, isEnabled)
+
+    override suspend fun setSpeedDial(key: Char, number: String) {
+        dataStore.edit { preferences ->
+            val others = preferences[SPEED_DIAL].orEmpty().filterNot { it.first() == key }
+            preferences[SPEED_DIAL] = others.toSet() + "$key=$number"
+        }
+    }
+
+    override suspend fun clearSpeedDial() {
+        dataStore.edit { it.remove(SPEED_DIAL) }
+    }
 
     override suspend fun setIsBlockHiddenEnabled(isEnabled: Boolean) = set(BLOCK_HIDDEN, isEnabled)
 
@@ -102,6 +121,8 @@ class PreferenceRepositoryImpl @Inject constructor(private val dataStore: DataSt
         val SWIPE_TO_ANSWER = booleanPreferencesKey("swipe_to_answer")
         val BLOCK_HIDDEN = booleanPreferencesKey("block_hidden")
         val BLOCK_UNKNOWN = booleanPreferencesKey("block_unknown")
+        val FLIP_TO_SILENCE = booleanPreferencesKey("flip_to_silence")
+        val SPEED_DIAL = stringSetPreferencesKey("speed_dial")
         val NUMBER_HIDDEN = booleanPreferencesKey("number_hidden")
         val CALLER_PHOTO_FULL_SCREEN = booleanPreferencesKey("caller_photo_full_screen")
         val CONTACT_FILTER_CUSTOM = booleanPreferencesKey("contact_filter_custom")

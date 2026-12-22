@@ -54,6 +54,7 @@ fun CallContent(
     onHangup: () -> Unit,
     onManage: () -> Unit,
     onQuickReply: (() -> Unit)?,
+    note: String?,
 ) {
     var isPhotoLoaded by remember(fullScreenPhotoUri) { mutableStateOf(false) }
 
@@ -82,6 +83,15 @@ fun CallContent(
             val buttons = @Composable {
                 if (callsState.hasActions) {
                     CallActions(actions = actions, onActionClick = onActionClick)
+                }
+                note?.let {
+                    Text(
+                        text = it,
+                        style = MaterialTheme.typography.bodyLarge,
+                        textAlign = TextAlign.Center,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
                 if (callsState == CallsState.INCOMING && onQuickReply != null) {
                     TextButton(onClick = onQuickReply) {

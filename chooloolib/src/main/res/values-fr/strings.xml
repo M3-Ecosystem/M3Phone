@@ -165,4 +165,7 @@
         <item>Je suis au volant, je t’appelle après.</item>
         <item>Tu peux m’envoyer un message ?</item>
     </string-array>
+    <string name="pref_title_flip_to_silence">Retourner pour couper la sonnerie</string>
+    <string name="pref_title_clear_speed_dial">Effacer la numérotation rapide</string>
+    <string name="action_note">Note</string>
 </resources>

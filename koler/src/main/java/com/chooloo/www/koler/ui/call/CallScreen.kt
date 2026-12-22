@@ -3,6 +3,7 @@ package com.chooloo.www.koler.ui.call
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -17,6 +18,7 @@ import com.chooloo.www.chooloolib.ui.components.MessageToast
 import com.chooloo.www.chooloolib.ui.components.list.ItemList
 import com.chooloo.www.chooloolib.ui.components.list.ListItem
 import com.chooloo.www.chooloolib.ui.components.list.RadioListItem
+import com.chooloo.www.chooloolib.ui.notes.NotesViewModel
 import com.chooloo.www.koler.domain.enum.CallState
 import com.chooloo.www.koler.domain.enum.CallsState
 import com.chooloo.www.koler.ui.call.CallViewModel.Sheet
@@ -26,6 +28,7 @@ import com.chooloo.www.koler.ui.common.CallLabels
 fun CallScreen(
     runWhenUnlocked: (action: () -> Unit) -> Unit,
     callViewModel: CallViewModel = hiltViewModel(),
+    notesViewModel: NotesViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
     val uiState by callViewModel.uiState.collectAsStateWithLifecycle()
@@ -117,7 +120,12 @@ fun CallScreen(
         )
     }
 
+    val number = call?.number.orEmpty()
+    val note by remember(number) { notesViewModel.noteOf(number) }
+        .collectAsStateWithLifecycle(null)
+
     CallContent(
+        note = note.takeIf { number.isNotEmpty() },
         onQuickReply = callViewModel::onQuickReply.takeUnless { call?.number.isNullOrBlank() },
         callerName = call?.let { CallLabels.title(it, context) }
             ?: stringResource(R.string.caller_unknown),

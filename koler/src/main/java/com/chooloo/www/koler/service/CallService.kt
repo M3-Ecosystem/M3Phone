@@ -13,6 +13,7 @@ import android.telecom.InCallService
 import android.telecom.TelecomManager
 import androidx.annotation.RequiresApi
 import com.chooloo.www.koler.data.repository.CallRepositoryImpl
+import com.chooloo.www.koler.device.FlipToSilence
 import com.chooloo.www.koler.device.ProximityScreenLock
 import com.chooloo.www.koler.domain.enum.CallState
 import com.chooloo.www.koler.notification.CallNotification
@@ -28,14 +29,18 @@ class CallService : InCallService() {
 
     @Inject lateinit var proximityScreenLock: ProximityScreenLock
 
+    @Inject lateinit var flipToSilence: FlipToSilence
+
     override fun onCreate() {
         super.onCreate()
         callRepository.onServiceCreated(this)
         callNotification.attach(this)
         proximityScreenLock.attach()
+        flipToSilence.attach()
     }
 
     override fun onDestroy() {
+        flipToSilence.detach()
         proximityScreenLock.detach()
         callNotification.detach(this)
         callRepository.onServiceDestroyed(this)

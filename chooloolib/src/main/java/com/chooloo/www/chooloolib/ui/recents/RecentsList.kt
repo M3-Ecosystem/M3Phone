@@ -25,6 +25,7 @@ fun RecentsList(
     onCopyClick: (String) -> Unit,
     onSpamClick: (Recent) -> Unit,
     onLabelClick: (Recent) -> Unit,
+    onNoteClick: (Recent) -> Unit,
     onDeleteClick: (RecentGroup) -> Unit,
     loadingState: LoadingState,
 ) {
@@ -65,6 +66,7 @@ fun RecentsList(
                     val number = latest.number
                     if (number.isNotEmpty()) {
                         add(ListMenuItem(R.string.action_copy_number) { onCopyClick(number) })
+                        add(ListMenuItem(R.string.action_note) { onNoteClick(latest) })
                         add(ListMenuItem(spamLabel) { onSpamClick(latest) })
                     }
                     val canBeLabelled = latest.label != null || (
