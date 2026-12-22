@@ -8,12 +8,10 @@ on:
     branches:
       - main
       - M3phone
-    tags:
-      - "m3phone-v*"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -50,8 +48,16 @@ jobs:
           test -n "$KEYSTORE_BASE64" || { echo "::error::KEYSTORE_BASE64 secret is missing"; exit 1; }
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
 
+      - name: Compute version
+        id: version
+        run: |
+          echo "name=1.8.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "code=$((1000 + ${{ github.run_number }}))" >> "$GITHUB_OUTPUT"
+
       - name: Run unit tests and build APK
         env:
+          VERSION_NAME: ${{ steps.version.outputs.name }}
+          VERSION_CODE: ${{ steps.version.outputs.code }}
           KEYSTORE_PATH: ${{ runner.temp }}/release.keystore
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
@@ -63,33 +69,27 @@ jobs:
             exit 1
           }
 
+      - name: Name the APK after its version
+        run: |
+          mkdir dist
+          cp koler/build/outputs/apk/release/*.apk "dist/M3Phone-v${{ steps.version.outputs.name }}.apk"
+
       - name: Upload release APK
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: M3Phone-release-${{ github.sha }}
-          path: koler/build/outputs/apk/release/*.apk
+          name: M3Phone-v${{ steps.version.outputs.name }}
+          path: dist/*.apk
           if-no-files-found: error
           retention-days: 14
 
-  publish-release:
-    name: Publish M3Phone GitHub Release
-    if: startsWith(github.ref, 'refs/tags/m3phone-v')
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Download built APK
-        uses: actions/download-artifact@v4
-        with:
-          name: M3Phone-release-${{ github.sha }}
-          path: release-assets
-
-      - name: Create GitHub Release with APK
+      - name: Publish GitHub Release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/M3phone'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name }}
-          name: M3Phone ${{ github.ref_name }}
+          tag_name: m3phone-v${{ steps.version.outputs.name }}
+          target_commitish: ${{ github.sha }}
+          name: M3Phone v${{ steps.version.outputs.name }}
           generate_release_notes: true
-          files: release-assets/**/*.apk
+          files: dist/*.apk
           fail_on_unmatched_files: true

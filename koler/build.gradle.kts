@@ -17,8 +17,9 @@ android {
         applicationId = "com.m3ecosystem.m3phone"
         minSdk = libs.versions.min.sdk.get().toInt()
         targetSdk = libs.versions.target.sdk.get().toInt()
-        versionCode = 83
-        versionName = "v1.7.0"
+        // CI sets a unique, increasing version for every APK it builds.
+        versionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 83
+        versionName = System.getenv("VERSION_NAME") ?: "v1.7.0"
     }
 
     // CI provides the keystore through these variables; without them the release APK is unsigned.

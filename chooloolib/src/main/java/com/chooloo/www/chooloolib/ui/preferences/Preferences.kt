@@ -4,9 +4,11 @@ import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ViewList
 import androidx.compose.material.icons.rounded.AccountBox
+import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.DeleteSweep
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Home
@@ -19,6 +21,7 @@ import androidx.compose.material.icons.rounded.SortByAlpha
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.SwipeVertical
+import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.runtime.Composable
@@ -36,6 +39,7 @@ private enum class PreferenceSection(@StringRes val titleRes: Int) {
     APPEARANCE(R.string.pref_section_appearance),
     DIALER(R.string.pref_section_dialer),
     BLOCKING(R.string.pref_section_blocking),
+    DATA(R.string.pref_section_data),
     ABOUT(R.string.pref_section_about),
 }
 
@@ -138,6 +142,24 @@ private enum class PreferenceItem(
         R.string.pref_title_manage_blocked,
         isDialerOnly = true,
     ),
+    STATS(
+        PreferenceSection.DATA,
+        Icons.Rounded.BarChart,
+        R.string.pref_title_stats,
+        isDialerOnly = true,
+    ),
+    BACKUP_EXPORT(
+        PreferenceSection.DATA,
+        Icons.Rounded.Upload,
+        R.string.pref_title_backup_export,
+        isDialerOnly = true,
+    ),
+    BACKUP_RESTORE(
+        PreferenceSection.DATA,
+        Icons.Rounded.Download,
+        R.string.pref_title_backup_restore,
+        isDialerOnly = true,
+    ),
     RATE(PreferenceSection.ABOUT, Icons.Rounded.Star, R.string.pref_title_rate),
     EMAIL(PreferenceSection.ABOUT, Icons.Rounded.Email, R.string.pref_title_email),
     REPORT_BUGS(PreferenceSection.ABOUT, Icons.Rounded.BugReport, R.string.pref_title_report_bugs),
@@ -174,6 +196,9 @@ fun Preferences(
     onIsBlockUnknownEnabled: (Boolean) -> Unit,
     onIsFlipToSilenceEnabled: (Boolean) -> Unit,
     onClearSpeedDialClick: () -> Unit,
+    onStatsClick: () -> Unit,
+    onBackupExportClick: () -> Unit,
+    onBackupRestoreClick: () -> Unit,
     onIsNumberHidden: (Boolean) -> Unit,
     onIsCallerPhotoFullScreen: (Boolean) -> Unit,
     onManageBlockedClick: () -> Unit,
@@ -308,6 +333,27 @@ fun Preferences(
                     title,
                     description,
                     onClearSpeedDialClick,
+                )
+
+                PreferenceItem.STATS -> ActionPreferenceListItem(
+                    icon,
+                    title,
+                    description,
+                    onStatsClick,
+                )
+
+                PreferenceItem.BACKUP_EXPORT -> ActionPreferenceListItem(
+                    icon,
+                    title,
+                    description,
+                    onBackupExportClick,
+                )
+
+                PreferenceItem.BACKUP_RESTORE -> ActionPreferenceListItem(
+                    icon,
+                    title,
+                    description,
+                    onBackupRestoreClick,
                 )
 
                 PreferenceItem.MANAGE_BLOCKED -> ActionPreferenceListItem(

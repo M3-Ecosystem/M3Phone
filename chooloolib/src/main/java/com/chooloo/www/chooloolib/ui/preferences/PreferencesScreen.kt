@@ -1,7 +1,11 @@
 package com.chooloo.www.chooloolib.ui.preferences
 
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -21,7 +25,24 @@ import com.chooloo.www.chooloolib.ui.components.ScreenTopBar
 fun PreferencesScreen(
     showDialerPreferences: Boolean,
     viewModel: PreferencesViewModel = hiltViewModel(),
+    backupViewModel: BackupViewModel = hiltViewModel(),
 ) {
+    val context = LocalContext.current
+    val backupResult by backupViewModel.result.collectAsStateWithLifecycle()
+    LaunchedEffect(backupResult) {
+        backupResult?.let {
+            Toast.makeText(context, it, Toast.LENGTH_LONG).show()
+            backupViewModel.onResultShown()
+        }
+    }
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/json"),
+    ) { uri -> uri?.let(backupViewModel::onExport) }
+    val restoreLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument(),
+    ) { uri -> uri?.let(backupViewModel::onRestore) }
+    var isStatsShown by rememberSaveable { mutableStateOf(false) }
+    if (isStatsShown) StatsDialog(onDismiss = { isStatsShown = false })
     val externalActions = rememberExternalActions()
     val bugReportUrl = stringResource(R.string.app_bug_reporting_url)
     val donationUrl = stringResource(R.string.donation_link)
@@ -72,6 +93,9 @@ fun PreferencesScreen(
             onIsBlockUnknownEnabled = viewModel::onIsBlockUnknownEnabled,
             onIsFlipToSilenceEnabled = viewModel::onIsFlipToSilenceEnabled,
             onClearSpeedDialClick = viewModel::onClearSpeedDial,
+            onStatsClick = { isStatsShown = true },
+            onBackupExportClick = { exportLauncher.launch("m3phone-backup.json") },
+            onBackupRestoreClick = { restoreLauncher.launch(arrayOf("application/json", "*/*")) },
             onIsNumberHidden = viewModel::onIsNumberHidden,
             onIsCallerPhotoFullScreen = viewModel::onIsCallerPhotoFullScreen,
             onManageBlockedClick = externalActions::openManageBlockedNumbers,

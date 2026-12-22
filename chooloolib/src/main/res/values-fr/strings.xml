@@ -168,4 +168,19 @@
     <string name="pref_title_flip_to_silence">Retourner pour couper la sonnerie</string>
     <string name="pref_title_clear_speed_dial">Effacer la numérotation rapide</string>
     <string name="action_note">Note</string>
+    <string name="pref_section_data">Données</string>
+    <string name="pref_title_stats">Statistiques d’appels</string>
+    <string name="pref_title_backup_export">Exporter une sauvegarde</string>
+    <string name="pref_title_backup_restore">Restaurer une sauvegarde</string>
+    <string name="backup_exported">Sauvegarde enregistrée</string>
+    <string name="backup_restored">Sauvegarde restaurée</string>
+    <string name="backup_failed">Cette sauvegarde est inutilisable</string>
+    <string name="stats_empty">Aucun appel pour le moment</string>
+    <string name="stats_calls">%1$d appels : %2$d reçus, %3$d émis, %4$d manqués</string>
+    <string name="stats_talk_time">Temps de conversation : %1$s</string>
+    <string name="stats_top">Les plus fréquents :</string>
+    <string name="action_close">Fermer</string>
+    <string name="widget_favorites_label">Favoris</string>
+    <string name="widget_favorites_description">Appelle tes favoris en un geste</string>
+    <string name="widget_no_favorites">Aucun favori</string>
 </resources>
