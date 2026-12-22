@@ -55,9 +55,7 @@ class FavoritesWidget : AppWidgetProvider() {
             SLOTS.forEachIndexed { index, slot ->
                 val contact = favorites.getOrNull(index)
                 val text = when {
-                    contact != null -> contact.name.orEmpty().substringBefore(' ').ifEmpty {
-                        contact.number
-                    }
+                    contact != null -> firstName(contact)
                     index == 0 -> context.getString(LibR.string.widget_no_favorites)
                     else -> ""
                 }
@@ -76,6 +74,9 @@ class FavoritesWidget : AppWidgetProvider() {
                 }
             }
         }
+
+    private fun firstName(contact: Contact) =
+        contact.name.orEmpty().substringBefore(' ').ifEmpty { contact.number.orEmpty() }
 
     private companion object {
         val SLOTS = listOf(R.id.slot1, R.id.slot2, R.id.slot3, R.id.slot4)
