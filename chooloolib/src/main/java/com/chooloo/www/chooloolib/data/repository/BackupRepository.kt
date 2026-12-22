@@ -68,16 +68,23 @@ class BackupRepository @Inject constructor(
             val entry = json.getJSONObject(name)
             val apply: (MutablePreferences) -> Unit = when (entry.getString("t")) {
                 "b" -> { p -> p[booleanPreferencesKey(name)] = entry.getBoolean("v") }
+
                 "s" -> { p -> p[stringPreferencesKey(name)] = entry.getString("v") }
+
                 "i" -> { p -> p[intPreferencesKey(name)] = entry.getInt("v") }
+
                 "l" -> { p -> p[longPreferencesKey(name)] = entry.getLong("v") }
+
                 "f" -> { p -> p[floatPreferencesKey(name)] = entry.getDouble("v").toFloat() }
+
                 "d" -> { p -> p[doublePreferencesKey(name)] = entry.getDouble("v") }
+
                 "ss" -> { p ->
                     val array = entry.getJSONArray("v")
                     p[stringSetPreferencesKey(name)] =
                         List(array.length(), array::getString).toSet()
                 }
+
                 else -> error("Unknown type")
             }
             apply
