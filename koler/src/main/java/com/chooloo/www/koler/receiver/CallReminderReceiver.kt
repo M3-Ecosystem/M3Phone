@@ -11,9 +11,9 @@ import android.os.SystemClock
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import com.chooloo.www.chooloolib.R as LibR
 import com.chooloo.www.koler.R
 import com.chooloo.www.koler.notification.MissedCallNotification
-import com.chooloo.www.chooloolib.R as LibR
 
 class CallReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {

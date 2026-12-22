@@ -15,6 +15,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.Person
 import androidx.core.app.ServiceCompat
+import com.chooloo.www.chooloolib.R as LibR
 import com.chooloo.www.chooloolib.di.ApplicationScope
 import com.chooloo.www.koler.AppConstants
 import com.chooloo.www.koler.R
@@ -39,7 +40,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
-import com.chooloo.www.chooloolib.R as LibR
 
 @Singleton
 class CallNotification @Inject constructor(

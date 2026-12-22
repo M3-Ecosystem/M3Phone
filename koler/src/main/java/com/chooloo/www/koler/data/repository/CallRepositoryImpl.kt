@@ -2,6 +2,7 @@ package com.chooloo.www.koler.data.repository
 
 import android.os.Build
 import android.os.OutcomeReceiver
+import android.telecom.Call as TelecomCall
 import android.telecom.CallAudioState
 import android.telecom.CallEndpoint
 import android.telecom.CallEndpointException
@@ -36,7 +37,6 @@ import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import android.telecom.Call as TelecomCall
 
 @Singleton
 class CallRepositoryImpl @Inject constructor(
