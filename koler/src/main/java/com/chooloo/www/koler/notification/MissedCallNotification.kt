@@ -8,7 +8,6 @@ import android.content.Intent
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import com.chooloo.www.chooloolib.R as LibR
 import com.chooloo.www.chooloolib.di.IoDispatcher
 import com.chooloo.www.chooloolib.domain.usecase.IdentifyCaller
 import com.chooloo.www.chooloolib.ui.common.forceLtr
@@ -25,6 +24,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import com.chooloo.www.chooloolib.R as LibR
 
 @Singleton
 class MissedCallNotification @Inject constructor(
