@@ -84,8 +84,8 @@
     <string name="pref_title_email">Email Us</string>
     <string name="pref_title_report_bugs">Report Bugs</string>
     <string name="pref_title_theme_mode">Theme Mode</string>
-    <string name="pref_title_contact_order">Sort Contacts By</string>
-    <string name="pref_title_contact_filter">Contacts to Show</string>
+    <string name="pref_title_contact_order">Sort contacts by</string>
+    <string name="pref_title_contact_filter">Contacts to show</string>
     <string name="contact_filter_all">All contacts</string>
     <string name="contact_filter_custom">Custom</string>
     <string name="contact_account_device">Device</string>
@@ -153,7 +153,7 @@
     <string name="hint_swipe_up_to_answer">Swipe up to answer</string>
     <string name="hint_swipe_down_to_decline">Swipe down to decline</string>
     <string name="cd_answer_or_decline_call">Answer or decline call</string>
-    <string name="cd_decline_call">Decline Call</string>
+    <string name="cd_decline_call">Decline call</string>
     <string name="cd_accept_call">Accept Call</string>
     <string name="cd_hangup_call">Hangup Call</string>
     <string name="cd_manage_call">Manage Call</string>
@@ -261,4 +261,8 @@
     <string name="widget_favorites_label">Favorites</string>
     <string name="widget_favorites_description">Call your favorite contacts in one tap</string>
     <string name="widget_no_favorites">No favorites yet</string>
+    <string name="pref_title_language">Language</string>
+    <string name="language_system" translatable="false">System default</string>
+    <string name="language_french" translatable="false">Français</string>
+    <string name="language_english" translatable="false">English</string>
 </resources>

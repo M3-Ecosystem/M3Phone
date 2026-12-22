@@ -1,5 +1,8 @@
 package com.chooloo.www.chooloolib.ui.preferences
 
+import android.app.LocaleManager
+import android.os.Build
+import android.os.LocaleList
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -16,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.chooloo.www.chooloolib.R
+import com.chooloo.www.chooloolib.domain.enum.AppLanguage
 import com.chooloo.www.chooloolib.ui.common.rememberExternalActions
 import com.chooloo.www.chooloolib.ui.components.ConfirmDialog
 import com.chooloo.www.chooloolib.ui.components.MessageToast
@@ -28,6 +32,19 @@ fun PreferencesScreen(
     backupViewModel: BackupViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    // Per-app languages are managed by the system from Android 13.
+    val localeManager = remember {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context.getSystemService(LocaleManager::class.java)
+        } else {
+            null
+        }
+    }
+    var appLanguage by remember {
+        mutableStateOf(
+            AppLanguage.fromTags(localeManager?.applicationLocales?.toLanguageTags().orEmpty()),
+        )
+    }
     val backupResult by backupViewModel.result.collectAsStateWithLifecycle()
     LaunchedEffect(backupResult) {
         backupResult?.let {
@@ -67,6 +84,8 @@ fun PreferencesScreen(
         Preferences(
             defaultPage = settings.defaultPage,
             themeMode = settings.themeMode,
+            appLanguage = appLanguage,
+            isLanguagePickerAvailable = localeManager != null,
             contactOrder = settings.contactOrder,
             isContactFilterCustom = settings.isContactFilterCustom,
             contactAccounts = contactAccounts,
@@ -82,6 +101,10 @@ fun PreferencesScreen(
             showDialerPreferences = showDialerPreferences,
             onDefaultPage = viewModel::onDefaultPage,
             onThemeMode = viewModel::onThemeMode,
+            onAppLanguage = { language ->
+                appLanguage = language
+                localeManager?.applicationLocales = LocaleList.forLanguageTags(language.tag)
+            },
             onContactOrder = viewModel::onContactOrder,
             onIsContactFilterCustom = viewModel::onIsContactFilterCustom,
             onIsContactAccountVisible = viewModel::onIsContactAccountVisible,

@@ -12,6 +12,7 @@ import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.ManageAccounts
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Palette
@@ -28,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import com.chooloo.www.chooloolib.R
+import com.chooloo.www.chooloolib.domain.enum.AppLanguage
 import com.chooloo.www.chooloolib.domain.enum.ContactOrder
 import com.chooloo.www.chooloolib.domain.enum.Page
 import com.chooloo.www.chooloolib.domain.enum.ThemeMode
@@ -51,6 +53,7 @@ private enum class PreferenceItem(
     val isDialerOnly: Boolean = false,
 ) {
     THEME_MODE(PreferenceSection.APPEARANCE, Icons.Rounded.Palette, R.string.pref_title_theme_mode),
+    LANGUAGE(PreferenceSection.APPEARANCE, Icons.Rounded.Language, R.string.pref_title_language),
     CONTACT_ORDER(
         PreferenceSection.APPEARANCE,
         Icons.Rounded.SortByAlpha,
@@ -170,6 +173,8 @@ private enum class PreferenceItem(
 fun Preferences(
     defaultPage: Page,
     themeMode: ThemeMode,
+    appLanguage: AppLanguage,
+    isLanguagePickerAvailable: Boolean,
     contactOrder: ContactOrder,
     isContactFilterCustom: Boolean,
     contactAccounts: List<ContactAccount>,
@@ -185,6 +190,7 @@ fun Preferences(
     showDialerPreferences: Boolean,
     onDefaultPage: (Page) -> Unit,
     onThemeMode: (ThemeMode) -> Unit,
+    onAppLanguage: (AppLanguage) -> Unit,
     onContactOrder: (ContactOrder) -> Unit,
     onIsContactFilterCustom: (Boolean) -> Unit,
     onIsContactAccountVisible: (ContactAccount, Boolean) -> Unit,
@@ -208,7 +214,10 @@ fun Preferences(
     onReportBugsClick: () -> Unit,
     onDonateClick: () -> Unit,
 ) {
-    val preferences = PreferenceItem.entries.filter { showDialerPreferences || !it.isDialerOnly }
+    val preferences = PreferenceItem.entries.filter {
+        (showDialerPreferences || !it.isDialerOnly) &&
+            (isLanguagePickerAvailable || it != PreferenceItem.LANGUAGE)
+    }
     val sectionTitles = PreferenceSection.entries.associateWith { stringResource(it.titleRes) }
 
     ItemList(
@@ -228,6 +237,23 @@ fun Preferences(
                     selectedValue = themeMode,
                     label = { stringResource(Labels.titleRes(it)) },
                     onValueSelected = onThemeMode,
+                )
+
+                PreferenceItem.LANGUAGE -> ChoicePreferenceListItem(
+                    icon = icon,
+                    title = title,
+                    values = AppLanguage.entries,
+                    selectedValue = appLanguage,
+                    label = {
+                        stringResource(
+                            when (it) {
+                                AppLanguage.SYSTEM -> R.string.language_system
+                                AppLanguage.FRENCH -> R.string.language_french
+                                AppLanguage.ENGLISH -> R.string.language_english
+                            },
+                        )
+                    },
+                    onValueSelected = onAppLanguage,
                 )
 
                 PreferenceItem.CONTACT_ORDER -> ChoicePreferenceListItem(

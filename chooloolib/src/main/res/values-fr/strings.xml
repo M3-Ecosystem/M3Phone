@@ -20,32 +20,32 @@
     <!--region Call Actions-->
     <string name="call_action_mute">Couper le micro</string>
     <string name="call_action_unmute">Réactiver le micro</string>
-    <string name="call_action_speaker">Haut-Parleur</string>
-    <string name="call_action_speaker_off">Désactiver le Haut-Parleur</string>
+    <string name="call_action_speaker">Haut-parleur</string>
+    <string name="call_action_speaker_off">Désactiver le haut-parleur</string>
     <!--endregion-->
 
     <!--region Call States-->
     <string name="call_state_dialing">Numérotation…</string>
     <string name="call_state_holding">Appel en attente</string>
-    <string name="call_state_connecting">Liaison…</string>
+    <string name="call_state_connecting">Connexion…</string>
     <string name="call_state_incoming">Appel entrant</string>
     <string name="call_state_active">Appel en cours</string>
     <string name="call_state_disconnected">Appel terminé</string>
     <string name="call_state_unknown">Statut d\'appel inconnu</string>
-    <string name="call_state_disconnecting">Déconnexion de l\'appel…</string>
-    <string name="call_state_phone_account">Sélectionnez le compte téléphonique</string>
+    <string name="call_state_disconnecting">Fin de l\'appel…</string>
+    <string name="call_state_phone_account">Choisissez le compte à utiliser pour l\'appel</string>
     <!--endregion-->
 
     <!--region Audio Routes-->
-    <string name="audio_route_speaker">Haut-Parleur</string>
-    <string name="audio_route_earpiece">Écouteurs</string>
+    <string name="audio_route_speaker">Haut-parleur</string>
+    <string name="audio_route_earpiece">Écouteur</string>
     <string name="audio_route_bluetooth">Bluetooth</string>
     <string name="audio_route_wired_headset">Casque filaire</string>
-    <string name="audio_route_wired_or_earpiece">Filaire ou Écouteurs</string>
+    <string name="audio_route_wired_or_earpiece">Casque filaire ou écouteur</string>
     <!--endregion-->
 
     <!--region Preference Titles & Descriptions-->
-    <string name="pref_title_rate">Évaluer</string>
+    <string name="pref_title_rate">Noter l\'application</string>
     <string name="pref_title_email">Nous envoyer un e-mail</string>
     <string name="pref_title_report_bugs">Signaler un bug</string>
     <string name="pref_title_theme_mode">Thème de l\'application</string>
@@ -56,13 +56,13 @@
     <!--endregion-->
 
     <!--region Hints & Messages-->
-    <string name="hint_search_recents">Recherche dans les Appels Récents</string>
-    <string name="hint_search_contacts">Recherche dans les Contacts</string>
+    <string name="hint_search_recents">Rechercher dans les appels récents</string>
+    <string name="hint_search_contacts">Rechercher dans les contacts</string>
     <string name="number_copied_to_clipboard">Numéro copié dans le presse-papiers</string>
     <!--endregion-->
 
     <!--region Loading & Empty States-->
-    <string name="no_results_recents">Aucun élément récent trouvé</string>
+    <string name="no_results_recents">Aucun appel récent</string>
     <string name="no_results_contacts">Aucun contact trouvé</string>
     <!--endregion-->
 
@@ -71,10 +71,10 @@
 
     <!--region Content Descriptions-->
     <string name="cd_call">Appel</string>
-    <string name="cd_accept_call">Bouton de réponse</string>
-    <string name="cd_hangup_call">Bouton de rejet</string>
+    <string name="cd_accept_call">Répondre</string>
+    <string name="cd_hangup_call">Raccrocher</string>
     <string name="cd_manage_call">Gérer les appels</string>
-    <string name="cd_favorite_star">Étoile de Favoris</string>
+    <string name="cd_favorite_star">Étoile des favoris</string>
     <!--endregion-->
 
     <string name="settings">Paramètres</string>
@@ -116,7 +116,7 @@
     <string name="confirm_delete_contact_title">Supprimer ce contact ?</string>
     <string name="contact_unknown_name">Inconnu</string>
     <string name="dialer">Téléphone</string>
-    <string name="emails">E-mail</string>
+    <string name="emails">E-mails</string>
     <string name="error_call_failed">Impossible de passer l\'appel</string>
     <string name="error_caller_not_found">Appelant introuvable</string>
     <string name="error_clear_recents_failed">Impossible d\'effacer les appels récents</string>
@@ -183,4 +183,68 @@
     <string name="widget_favorites_label">Favoris</string>
     <string name="widget_favorites_description">Appelle tes favoris en un geste</string>
     <string name="widget_no_favorites">Aucun favori</string>
+    <string name="contact_order_first_name">Prénom</string>
+    <string name="contact_order_last_name">Nom</string>
+    <string name="action_call_number_hidden">Appeler en masquant mon numéro</string>
+    <string name="type_label_signal">Signal</string>
+    <string name="type_label_telegram">Telegram</string>
+    <string name="pref_title_contact_order">Trier les contacts par</string>
+    <string name="pref_title_contact_filter">Contacts à afficher</string>
+    <string name="contact_filter_all">Tous les contacts</string>
+    <string name="contact_filter_custom">Personnalisé</string>
+    <string name="contact_account_device">Appareil</string>
+    <string name="pref_title_swipe_to_answer">Balayer pour répondre</string>
+    <string name="explain_swipe_to_answer">Sur l\'écran d\'appel entrant, balayez vers le haut pour répondre et vers le bas pour refuser</string>
+    <string name="pref_title_hide_number">Masquer mon numéro</string>
+    <string name="explain_hide_number">Ajoute #31# avant les numéros que vous appelez depuis M3Phone. Certains opérateurs l\'ignorent</string>
+    <string name="pref_title_caller_photo_full_screen">Photo de l\'appelant en plein écran</string>
+    <string name="error_spam_change_failed">Impossible de modifier le statut de spam</string>
+    <string name="hint_swipe_up_to_answer">Balayez vers le haut pour répondre</string>
+    <string name="hint_swipe_down_to_decline">Balayez vers le bas pour refuser</string>
+    <string name="cd_answer_or_decline_call">Répondre ou refuser l\'appel</string>
+    <string name="cd_decline_call">Refuser l\'appel</string>
+    <string name="cd_recent_incoming">Appel entrant</string>
+    <string name="cd_recent_outgoing">Appel sortant</string>
+    <string name="cd_recent_missed">Appel manqué</string>
+    <string name="cd_recent_voicemail">Messagerie vocale</string>
+    <string name="cd_recent_rejected">Appel rejeté</string>
+    <string name="cd_recent_blocked">Appel bloqué</string>
+    <string name="cd_recent_unknown">Type d\'appel inconnu</string>
+    <string name="voicemail">Messagerie vocale</string>
+    <string name="action_mark_spam">Signaler comme spam</string>
+    <string name="action_unmark_spam">Ce n\'est pas du spam</string>
+    <string name="label_spam">Spam</string>
+    <string name="action_done">Terminé</string>
+    <string name="cd_clear_selection">Effacer la sélection</string>
+    <string name="action_copy_number">Copier le numéro</string>
+    <string name="action_select">Sélectionner</string>
+    <string name="confirm_delete_recents">Cette action est irréversible.</string>
+    <string name="error_delete_recents_failed">Impossible de supprimer de l\'historique des appels</string>
+    <string name="error_contact_account_visibility_failed">Impossible de modifier les contacts affichés</string>
+    <string name="action_add_label">Ajouter un libellé</string>
+    <string name="action_edit_label">Modifier le libellé</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="number_label">Libellé</string>
+    <string name="error_number_label_change_failed">Impossible de modifier le libellé</string>
+    <string name="pref_title_language">Langue</string>
+    <plurals name="confirm_delete_contacts_title">
+        <item quantity="one">Supprimer ce contact ?</item>
+        <item quantity="many">Supprimer ces %d contacts ?</item>
+        <item quantity="other">Supprimer ces %d contacts ?</item>
+    </plurals>
+    <plurals name="confirm_delete_contacts">
+        <item quantity="one">Le contact sera supprimé de cet appareil et de ses comptes synchronisés.</item>
+        <item quantity="many">Les contacts seront supprimés de cet appareil et de leurs comptes synchronisés.</item>
+        <item quantity="other">Les contacts seront supprimés de cet appareil et de leurs comptes synchronisés.</item>
+    </plurals>
+    <plurals name="contacts_selected">
+        <item quantity="one">%d sélectionné</item>
+        <item quantity="many">%d sélectionnés</item>
+        <item quantity="other">%d sélectionnés</item>
+    </plurals>
+    <plurals name="confirm_delete_recents_title">
+        <item quantity="one">Supprimer cet appel ?</item>
+        <item quantity="many">Supprimer ces %d appels ?</item>
+        <item quantity="other">Supprimer ces %d appels ?</item>
+    </plurals>
 </resources>
