@@ -141,7 +141,7 @@
     <string name="pref_section_appearance">Apparence</string>
     <string name="pref_section_blocking">Blocage</string>
     <string name="pref_section_dialer">Téléphone</string>
-    <string name="pref_title_dialpad_tones">Tonalités du clavier</string>
+    <string name="pref_title_dialpad_tones">Son des touches du clavier</string>
     <string name="pref_title_donate">Faire un don</string>
     <string name="pref_title_group_recents">Regrouper les appels récents</string>
     <string name="recent_calls">Historique</string>
