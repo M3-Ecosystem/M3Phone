@@ -67,6 +67,14 @@ object SystemServiceModule {
 
     @Provides
     @Singleton
+    @NumberCoversDataStore
+    fun provideNumberCoversDataStore(@ApplicationContext context: Context): DataStore<Preferences> =
+        PreferenceDataStoreFactory.create(
+            produceFile = { context.preferencesDataStoreFile("number_covers") },
+        )
+
+    @Provides
+    @Singleton
     @NumberNotesDataStore
     fun provideNumberNotesDataStore(@ApplicationContext context: Context): DataStore<Preferences> =
         PreferenceDataStoreFactory.create(

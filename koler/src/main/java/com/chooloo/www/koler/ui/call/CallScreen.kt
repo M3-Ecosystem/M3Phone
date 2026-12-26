@@ -18,6 +18,7 @@ import com.chooloo.www.chooloolib.ui.components.MessageToast
 import com.chooloo.www.chooloolib.ui.components.list.ItemList
 import com.chooloo.www.chooloolib.ui.components.list.ListItem
 import com.chooloo.www.chooloolib.ui.components.list.RadioListItem
+import com.chooloo.www.chooloolib.ui.covers.CoversViewModel
 import com.chooloo.www.chooloolib.ui.notes.NotesViewModel
 import com.chooloo.www.koler.domain.enum.CallState
 import com.chooloo.www.koler.domain.enum.CallsState
@@ -29,6 +30,7 @@ fun CallScreen(
     runWhenUnlocked: (action: () -> Unit) -> Unit,
     callViewModel: CallViewModel = hiltViewModel(),
     notesViewModel: NotesViewModel = hiltViewModel(),
+    coversViewModel: CoversViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
     val uiState by callViewModel.uiState.collectAsStateWithLifecycle()
@@ -123,6 +125,9 @@ fun CallScreen(
     val number = call?.number.orEmpty()
     val note by remember(number) { notesViewModel.noteOf(number) }
         .collectAsStateWithLifecycle(null)
+    // A cover chosen for this number wins over the contact photo, in every call state.
+    val cover by remember(number) { coversViewModel.coverOf(number) }
+        .collectAsStateWithLifecycle(null)
 
     CallContent(
         note = note.takeIf { number.isNotEmpty() },
@@ -141,7 +146,8 @@ fun CallScreen(
         avatarName = call?.caller?.name?.takeUnless { call.isConference },
         callerPhotoUri = call?.caller?.contact?.photoUri,
         isSpam = call?.isSpam == true,
-        fullScreenPhotoUri = uiState.fullScreenPhotoUri,
+        fullScreenPhotoUri = cover.takeIf { call?.isConference != true }
+            ?: uiState.fullScreenPhotoUri,
         callsState = uiState.callsState,
         actions = uiState.actions,
         onActionClick = { type ->

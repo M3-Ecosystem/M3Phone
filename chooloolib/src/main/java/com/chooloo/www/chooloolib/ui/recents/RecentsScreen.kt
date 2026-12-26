@@ -20,6 +20,7 @@ import com.chooloo.www.chooloolib.ui.common.rememberExternalActions
 import com.chooloo.www.chooloolib.ui.components.ConfirmDialog
 import com.chooloo.www.chooloolib.ui.components.MessageToast
 import com.chooloo.www.chooloolib.ui.components.Permissioned
+import com.chooloo.www.chooloolib.ui.covers.CoverDialog
 import com.chooloo.www.chooloolib.ui.notes.NoteDialog
 
 @Composable
@@ -40,6 +41,7 @@ fun RecentsScreen(
         var deleteIds by rememberSaveable { mutableStateOf<LongArray?>(null) }
         var labelNumber by rememberSaveable { mutableStateOf<String?>(null) }
         var noteNumber by rememberSaveable { mutableStateOf<String?>(null) }
+        var coverNumber by rememberSaveable { mutableStateOf<String?>(null) }
         LaunchedEffect(key1 = filter) {
             viewModel.onFilterChanged(filter)
         }
@@ -54,10 +56,12 @@ fun RecentsScreen(
             onSpamClick = viewModel::onSpamToggled,
             onLabelClick = { labelNumber = it.number },
             onNoteClick = { noteNumber = it.number },
+            onCoverClick = { coverNumber = it.number },
             onDeleteClick = { deleteIds = it.recents.map(Recent::id).toLongArray() },
             loadingState = uiState.loadingState,
         )
         noteNumber?.let { NoteDialog(number = it, onDismiss = { noteNumber = null }) }
+        coverNumber?.let { CoverDialog(number = it, onDismiss = { coverNumber = null }) }
         labelNumber?.let { number ->
             NumberLabelDialog(
                 number = number,

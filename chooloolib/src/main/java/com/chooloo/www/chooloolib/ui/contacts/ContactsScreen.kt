@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -14,6 +17,7 @@ import com.chooloo.www.chooloolib.domain.model.Contact
 import com.chooloo.www.chooloolib.ui.common.rememberExternalActions
 import com.chooloo.www.chooloolib.ui.components.MessageToast
 import com.chooloo.www.chooloolib.ui.components.Permissioned
+import com.chooloo.www.chooloolib.ui.covers.CoverDialog
 
 @Composable
 fun ContactsScreen(
@@ -36,6 +40,7 @@ fun ContactsScreen(
         LaunchedEffect(key1 = filter) {
             viewModel.onFilterChanged(filter)
         }
+        var coverNumber by rememberSaveable { mutableStateOf<String?>(null) }
         val isSelecting = selectedIds.isNotEmpty()
         BackHandler(enabled = isSelecting, onBack = viewModel::onSelectionCleared)
         MessageToast(message = uiState.message, onShown = viewModel::onMessageShown)
@@ -54,7 +59,9 @@ fun ContactsScreen(
                 null
             },
             onCopyClick = externalActions::copyToClipboard,
+            onCoverClick = { coverNumber = it },
             loadingState = uiState.loadingState,
         )
+        coverNumber?.let { CoverDialog(number = it, onDismiss = { coverNumber = null }) }
     }
 }

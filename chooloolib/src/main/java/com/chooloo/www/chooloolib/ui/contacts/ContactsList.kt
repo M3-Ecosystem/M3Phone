@@ -24,6 +24,7 @@ fun ContactsList(
     onItemClick: (Contact) -> Unit,
     onSelectClick: ((Contact) -> Unit)?,
     onCopyClick: (String) -> Unit,
+    onCoverClick: (String) -> Unit,
     loadingState: LoadingState,
 ) {
     val rows = remember(items, withFavorites) {
@@ -59,6 +60,9 @@ fun ContactsList(
                         },
                         row.contact.number?.takeIf(String::isNotEmpty)?.let {
                             ListMenuItem(R.string.action_copy_number) { onCopyClick(it) }
+                        },
+                        row.contact.number?.takeIf(String::isNotEmpty)?.let {
+                            ListMenuItem(R.string.action_cover) { onCoverClick(it) }
                         },
                     )
                 } else {

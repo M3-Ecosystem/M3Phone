@@ -265,4 +265,9 @@
     <string name="language_system" translatable="false">System default</string>
     <string name="language_french" translatable="false">Français</string>
     <string name="language_english" translatable="false">English</string>
+    <string name="action_cover">Cover photo</string>
+    <string name="cover_explanation">Shown full screen during calls with this number, instead of the contact photo.</string>
+    <string name="cover_choose">Choose a photo</string>
+    <string name="cover_remove">Remove</string>
+    <string name="cover_failed">This photo could not be used</string>
 </resources>

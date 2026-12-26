@@ -247,4 +247,9 @@
         <item quantity="many">Supprimer ces %d appels ?</item>
         <item quantity="other">Supprimer ces %d appels ?</item>
     </plurals>
+    <string name="action_cover">Photo de couverture</string>
+    <string name="cover_explanation">Affichée en plein écran pendant les appels avec ce numéro, à la place de la photo du contact.</string>
+    <string name="cover_choose">Choisir une photo</string>
+    <string name="cover_remove">Retirer</string>
+    <string name="cover_failed">Cette photo est inutilisable</string>
 </resources>
