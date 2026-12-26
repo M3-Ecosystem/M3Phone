@@ -118,11 +118,7 @@ class CallViewModel @Inject constructor(
             callsState = state,
             elapsedSeconds = elapsed,
             fullScreenPhotoUri = call
-                ?.takeIf {
-                    settings.isCallerPhotoFullScreen &&
-                        it.state == CallState.INCOMING &&
-                        !it.isConference
-                }
+                ?.takeIf { settings.isCallerPhotoFullScreen && !it.isConference }
                 ?.caller
                 ?.contact
                 ?.largePhotoUri,

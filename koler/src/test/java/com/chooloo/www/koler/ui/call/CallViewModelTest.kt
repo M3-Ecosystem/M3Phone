@@ -394,7 +394,7 @@ class CallViewModelTest {
     }
 
     @Test
-    fun `a ringing call shows the large photo full screen`() = runSubscribed {
+    fun `a call shows the large photo full screen`() = runSubscribed {
         preferenceRepository.setIsCallerPhotoFullScreen(true)
         callRepository.calls.value = listOf(photoCall())
 
@@ -402,12 +402,12 @@ class CallViewModelTest {
     }
 
     @Test
-    fun `no full-screen photo after the call is answered`() = runSubscribed {
+    fun `the large photo stays full screen after the call is answered`() = runSubscribed {
         preferenceRepository.setIsCallerPhotoFullScreen(true)
         callRepository.calls.value = listOf(photoCall())
         callRepository.calls.value = listOf(photoCall(CallState.ACTIVE))
 
-        assertNull(viewModel.uiState.value.fullScreenPhotoUri)
+        assertEquals("large", viewModel.uiState.value.fullScreenPhotoUri)
     }
 
     @Test
