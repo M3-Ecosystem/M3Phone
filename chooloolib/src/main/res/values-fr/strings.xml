@@ -252,4 +252,7 @@
     <string name="cover_choose">Choisir une photo</string>
     <string name="cover_remove">Retirer</string>
     <string name="cover_failed">Cette photo est inutilisable</string>
+    <string name="pref_title_m3_design_system">Design system M3 (expérimental)</string>
+    <string name="explain_m3_design_system">Applique le thème et les composants du design system M3, au style ReadYou. Android 11 ou plus.</string>
+    <string name="pref_title_m3_palette">Palette M3</string>
 </resources>

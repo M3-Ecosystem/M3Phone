@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.chooloo.www.chooloolib.domain.enum.ContactOrder
@@ -43,6 +44,9 @@ class PreferenceRepositoryImpl @Inject constructor(private val dataStore: DataSt
                     preferences[BLOCK_UNKNOWN] ?: defaults.isBlockUnknownEnabled,
                 isFlipToSilenceEnabled =
                     preferences[FLIP_TO_SILENCE] ?: defaults.isFlipToSilenceEnabled,
+                isM3DesignSystemEnabled =
+                    preferences[M3_DESIGN_SYSTEM] ?: defaults.isM3DesignSystemEnabled,
+                m3PaletteIndex = preferences[M3_PALETTE] ?: defaults.m3PaletteIndex,
                 speedDial = preferences[SPEED_DIAL].orEmpty()
                     .associate { it.first() to it.drop(2) },
                 isNumberHidden = preferences[NUMBER_HIDDEN] ?: defaults.isNumberHidden,
@@ -73,6 +77,11 @@ class PreferenceRepositoryImpl @Inject constructor(private val dataStore: DataSt
 
     override suspend fun setIsSwipeToAnswerEnabled(isEnabled: Boolean) =
         set(SWIPE_TO_ANSWER, isEnabled)
+
+    override suspend fun setIsM3DesignSystemEnabled(isEnabled: Boolean) =
+        set(M3_DESIGN_SYSTEM, isEnabled)
+
+    override suspend fun setM3PaletteIndex(index: Int) = set(M3_PALETTE, index)
 
     override suspend fun setIsFlipToSilenceEnabled(isEnabled: Boolean) =
         set(FLIP_TO_SILENCE, isEnabled)
@@ -122,6 +131,8 @@ class PreferenceRepositoryImpl @Inject constructor(private val dataStore: DataSt
         val BLOCK_HIDDEN = booleanPreferencesKey("block_hidden")
         val BLOCK_UNKNOWN = booleanPreferencesKey("block_unknown")
         val FLIP_TO_SILENCE = booleanPreferencesKey("flip_to_silence")
+        val M3_DESIGN_SYSTEM = booleanPreferencesKey("m3_design_system")
+        val M3_PALETTE = intPreferencesKey("m3_palette")
         val SPEED_DIAL = stringSetPreferencesKey("speed_dial")
         val NUMBER_HIDDEN = booleanPreferencesKey("number_hidden")
         val CALLER_PHOTO_FULL_SCREEN = booleanPreferencesKey("caller_photo_full_screen")

@@ -85,6 +85,8 @@ fun PreferencesScreen(
             defaultPage = settings.defaultPage,
             themeMode = settings.themeMode,
             appLanguage = appLanguage,
+            isM3DesignSystemEnabled = settings.isM3DesignSystemEnabled,
+            m3PaletteIndex = settings.m3PaletteIndex,
             isLanguagePickerAvailable = localeManager != null,
             contactOrder = settings.contactOrder,
             isContactFilterCustom = settings.isContactFilterCustom,
@@ -105,6 +107,8 @@ fun PreferencesScreen(
                 appLanguage = language
                 localeManager?.applicationLocales = LocaleList.forLanguageTags(language.tag)
             },
+            onIsM3DesignSystemEnabled = viewModel::onIsM3DesignSystemEnabled,
+            onM3PaletteIndex = viewModel::onM3PaletteIndex,
             onContactOrder = viewModel::onContactOrder,
             onIsContactFilterCustom = viewModel::onIsContactFilterCustom,
             onIsContactAccountVisible = viewModel::onIsContactAccountVisible,

@@ -65,6 +65,12 @@ class PreferencesViewModel @Inject constructor(
         setIsSwipeToAnswerEnabled(isEnabled)
     }
 
+    fun onIsM3DesignSystemEnabled(isEnabled: Boolean) = update {
+        setIsM3DesignSystemEnabled(isEnabled)
+    }
+
+    fun onM3PaletteIndex(index: Int) = update { setM3PaletteIndex(index) }
+
     fun onIsFlipToSilenceEnabled(isEnabled: Boolean) = update {
         setIsFlipToSilenceEnabled(isEnabled)
     }

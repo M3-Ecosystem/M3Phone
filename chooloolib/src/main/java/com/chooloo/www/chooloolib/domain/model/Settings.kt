@@ -15,6 +15,8 @@ data class Settings(
     val isBlockHiddenEnabled: Boolean = false,
     val isBlockUnknownEnabled: Boolean = false,
     val isFlipToSilenceEnabled: Boolean = false,
+    val isM3DesignSystemEnabled: Boolean = false,
+    val m3PaletteIndex: Int = 0,
     val speedDial: Map<Char, String> = emptyMap(),
     val isNumberHidden: Boolean = false,
     val isCallerPhotoFullScreen: Boolean = false,

@@ -9,6 +9,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import com.chooloo.www.chooloolib.ui.components.list.ListItem
+import com.chooloo.www.chooloolib.ui.theme.LocalM3DesignSystem
+import com.m3.designsystem.components.M3SettingItem
+import com.m3.designsystem.components.M3SwitchSettingItem
 
 @Composable
 fun ActionPreferenceListItem(
@@ -17,6 +20,15 @@ fun ActionPreferenceListItem(
     subtitle: String?,
     onClick: () -> Unit,
 ) {
+    if (LocalM3DesignSystem.current) {
+        M3SettingItem(
+            title = title,
+            description = subtitle,
+            icon = { PreferenceIcon(icon) },
+            onClick = onClick,
+        )
+        return
+    }
     ListItem(
         title = title,
         subtitle = subtitle,
@@ -33,6 +45,15 @@ fun SwitchPreferenceListItem(
     onValueChange: (Boolean) -> Unit,
     description: String? = null,
 ) {
+    if (LocalM3DesignSystem.current) {
+        M3SwitchSettingItem(
+            title = title,
+            checked = value,
+            onCheckedChange = onValueChange,
+            description = description,
+        )
+        return
+    }
     ListItem(
         title = title,
         subtitle = description,

@@ -38,6 +38,12 @@ class FakePreferenceRepository(initial: Settings = Settings()) : PreferenceRepos
     override suspend fun setIsSwipeToAnswerEnabled(isEnabled: Boolean) =
         state.update { it.copy(isSwipeToAnswerEnabled = isEnabled) }
 
+    override suspend fun setIsM3DesignSystemEnabled(isEnabled: Boolean) =
+        state.update { it.copy(isM3DesignSystemEnabled = isEnabled) }
+
+    override suspend fun setM3PaletteIndex(index: Int) =
+        state.update { it.copy(m3PaletteIndex = index) }
+
     override suspend fun setIsFlipToSilenceEnabled(isEnabled: Boolean) =
         state.update { it.copy(isFlipToSilenceEnabled = isEnabled) }
 

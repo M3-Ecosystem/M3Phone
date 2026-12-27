@@ -19,6 +19,8 @@ interface PreferenceRepository {
     suspend fun setIsBlockHiddenEnabled(isEnabled: Boolean)
     suspend fun setIsBlockUnknownEnabled(isEnabled: Boolean)
     suspend fun setIsFlipToSilenceEnabled(isEnabled: Boolean)
+    suspend fun setIsM3DesignSystemEnabled(isEnabled: Boolean)
+    suspend fun setM3PaletteIndex(index: Int)
     suspend fun setSpeedDial(key: Char, number: String)
     suspend fun clearSpeedDial()
     suspend fun setIsNumberHidden(isHidden: Boolean)

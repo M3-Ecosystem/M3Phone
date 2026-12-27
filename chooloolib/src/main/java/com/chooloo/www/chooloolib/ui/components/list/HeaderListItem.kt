@@ -9,10 +9,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import com.chooloo.www.chooloolib.ui.theme.LocalM3DesignSystem
 import com.chooloo.www.chooloolib.ui.theme.Spacing
+import com.m3.designsystem.components.M3SectionHeader
 
 @Composable
 fun HeaderListItem(modifier: Modifier = Modifier, header: String) {
+    if (LocalM3DesignSystem.current) {
+        M3SectionHeader(text = header, modifier = modifier)
+        return
+    }
     Box(
         modifier = modifier
             .padding(

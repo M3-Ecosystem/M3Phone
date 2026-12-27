@@ -11,6 +11,9 @@ val ktlintPluginId = libs.plugins.ktlint.get().pluginId
 val ktlintVersion = libs.versions.ktlint.cli.get()
 
 subprojects {
+    // The design system is third-party code compiled from a submodule: not linted here.
+    if (path == ":m3ds") return@subprojects
+
     apply(plugin = ktlintPluginId)
 
     configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> {

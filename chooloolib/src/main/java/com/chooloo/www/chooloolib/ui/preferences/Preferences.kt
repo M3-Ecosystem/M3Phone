@@ -1,9 +1,11 @@
 package com.chooloo.www.chooloolib.ui.preferences
 
+import android.os.Build
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ViewList
 import androidx.compose.material.icons.rounded.AccountBox
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.BugReport
@@ -36,6 +38,8 @@ import com.chooloo.www.chooloolib.domain.enum.ThemeMode
 import com.chooloo.www.chooloolib.domain.model.ContactAccount
 import com.chooloo.www.chooloolib.ui.common.Labels
 import com.chooloo.www.chooloolib.ui.components.list.ItemList
+import com.m3.designsystem.components.M3PalettePicker
+import com.m3.designsystem.theme.palette.dynamic.extractTonalPalettesFromUserWallpaper
 
 private enum class PreferenceSection(@StringRes val titleRes: Int) {
     APPEARANCE(R.string.pref_section_appearance),
@@ -54,6 +58,17 @@ private enum class PreferenceItem(
 ) {
     THEME_MODE(PreferenceSection.APPEARANCE, Icons.Rounded.Palette, R.string.pref_title_theme_mode),
     LANGUAGE(PreferenceSection.APPEARANCE, Icons.Rounded.Language, R.string.pref_title_language),
+    M3_DESIGN_SYSTEM(
+        PreferenceSection.APPEARANCE,
+        Icons.Rounded.AutoAwesome,
+        R.string.pref_title_m3_design_system,
+        R.string.explain_m3_design_system,
+    ),
+    M3_PALETTE(
+        PreferenceSection.APPEARANCE,
+        Icons.Rounded.Palette,
+        R.string.pref_title_m3_palette,
+    ),
     CONTACT_ORDER(
         PreferenceSection.APPEARANCE,
         Icons.Rounded.SortByAlpha,
@@ -175,6 +190,8 @@ fun Preferences(
     themeMode: ThemeMode,
     appLanguage: AppLanguage,
     isLanguagePickerAvailable: Boolean,
+    isM3DesignSystemEnabled: Boolean,
+    m3PaletteIndex: Int,
     contactOrder: ContactOrder,
     isContactFilterCustom: Boolean,
     contactAccounts: List<ContactAccount>,
@@ -191,6 +208,8 @@ fun Preferences(
     onDefaultPage: (Page) -> Unit,
     onThemeMode: (ThemeMode) -> Unit,
     onAppLanguage: (AppLanguage) -> Unit,
+    onIsM3DesignSystemEnabled: (Boolean) -> Unit,
+    onM3PaletteIndex: (Int) -> Unit,
     onContactOrder: (ContactOrder) -> Unit,
     onIsContactFilterCustom: (Boolean) -> Unit,
     onIsContactAccountVisible: (ContactAccount, Boolean) -> Unit,
@@ -214,9 +233,12 @@ fun Preferences(
     onReportBugsClick: () -> Unit,
     onDonateClick: () -> Unit,
 ) {
+    val isM3Available = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
     val preferences = PreferenceItem.entries.filter {
         (showDialerPreferences || !it.isDialerOnly) &&
-            (isLanguagePickerAvailable || it != PreferenceItem.LANGUAGE)
+            (isLanguagePickerAvailable || it != PreferenceItem.LANGUAGE) &&
+            (isM3Available || it != PreferenceItem.M3_DESIGN_SYSTEM) &&
+            ((isM3Available && isM3DesignSystemEnabled) || it != PreferenceItem.M3_PALETTE)
     }
     val sectionTitles = PreferenceSection.entries.associateWith { stringResource(it.titleRes) }
 
@@ -254,6 +276,20 @@ fun Preferences(
                         )
                     },
                     onValueSelected = onAppLanguage,
+                )
+
+                PreferenceItem.M3_DESIGN_SYSTEM -> SwitchPreferenceListItem(
+                    icon,
+                    title,
+                    isM3DesignSystemEnabled,
+                    onIsM3DesignSystemEnabled,
+                    description,
+                )
+
+                PreferenceItem.M3_PALETTE -> M3PalettePicker(
+                    palettes = extractTonalPalettesFromUserWallpaper(),
+                    selectedIndex = m3PaletteIndex,
+                    onSelected = onM3PaletteIndex,
                 )
 
                 PreferenceItem.CONTACT_ORDER -> ChoicePreferenceListItem(

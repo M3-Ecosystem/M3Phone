@@ -17,5 +17,6 @@ dependencyResolutionManagement {
 rootProject.name = "koler"
 
 include(":chooloolib")
+include(":m3ds")
 include(":koler")
 include(":kontacts")

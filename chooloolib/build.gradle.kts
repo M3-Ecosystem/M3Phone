@@ -37,6 +37,7 @@ android {
 dependencies {
     ksp(libs.hilt.compiler)
 
+    api(project(":m3ds"))
     api(platform(libs.compose.bom))
     api(libs.bundles.compose)
     api(libs.core.ktx)
