@@ -43,6 +43,9 @@ android {
 
 dependencies {
     api(platform(libs.compose.bom))
+    // The design system relies on Material 3 APIs (expressive motion) that stable releases keep
+    // internal. Gradle takes the highest version of each library, so Material 3 comes from here.
+    api(platform("androidx.compose:compose-bom-alpha:2025.10.01"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
