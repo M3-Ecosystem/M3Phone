@@ -5,11 +5,14 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+val designSystem = "../M3DesignSystem/m3-design-system"
+
 kotlin {
     jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
-}
 
-val designSystem = "../M3DesignSystem/m3-design-system"
+    // Kotlin does not pick up the directory added to the Java source set.
+    sourceSets.getByName("main").kotlin.srcDir("$designSystem/src/main/java")
+}
 
 android {
     namespace = "com.m3.designsystem"
