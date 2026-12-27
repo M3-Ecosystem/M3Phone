@@ -35,3 +35,5 @@ captures/
 # IntelliJ
 *.iml
 .idea/
+# Copied from the M3DesignSystem submodule before each build
+/m3ds/src/

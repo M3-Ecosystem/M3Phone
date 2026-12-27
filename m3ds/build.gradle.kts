@@ -7,11 +7,19 @@ plugins {
 
 val designSystem = "../M3DesignSystem/m3-design-system"
 
+// The built-in Kotlin of this Android Gradle Plugin only compiles the module's own source
+// directories, so the design system is copied there (ignored by Git) before each build.
+val syncDesignSystem by tasks.registering(Sync::class) {
+    from("$designSystem/src/main")
+    into("src/main")
+}
+
+tasks.matching { it.name == "preBuild" }.configureEach {
+    dependsOn(syncDesignSystem)
+}
+
 kotlin {
     jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
-
-    // Kotlin does not pick up the directory added to the Java source set.
-    sourceSets.getByName("main").kotlin.srcDir("$designSystem/src/main/java")
 }
 
 android {
@@ -25,14 +33,6 @@ android {
 
     buildFeatures {
         compose = true
-    }
-
-    sourceSets {
-        getByName("main") {
-            manifest.srcFile("$designSystem/src/main/AndroidManifest.xml")
-            java.srcDir("$designSystem/src/main/java")
-            res.srcDir("$designSystem/src/main/res")
-        }
     }
 
     lint {
